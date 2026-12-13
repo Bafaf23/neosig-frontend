@@ -15,19 +15,19 @@ export default function Logo({ className = "text-slate-500" }) {
         <Image
           src="/favicon.ico"
           alt="Logo SIGACE"
-          width={50}
-          height={50}
-          className="object-contain"
+          width={64}
+          height={64}
+          className="object-cover"
         />
       </div>
       <div className="flex flex-col">
         <h1
           className={`${className} text-xl lg:text-2xl leading-none font-bold tracking-tight`}
         >
-          SIGA<span className="text-cyan-500">CE</span>
+          NEO<span className="text-orange-500">SIG</span>
         </h1>
         <p className="lg:text-[10px] text-[8px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
-          a un click
+          lo nuevo
         </p>
       </div>
     </div>
