@@ -14,8 +14,6 @@ import { faMagento } from "@fortawesome/free-brands-svg-icons/faMagento";
 import { faPhabricator } from "@fortawesome/free-brands-svg-icons/faPhabricator";
 import {
   faArrowRightArrowLeft,
-  faMoneyBillWaveAlt,
-  faPhone,
   faPhoneSquare,
   faTimeline,
   faUser,

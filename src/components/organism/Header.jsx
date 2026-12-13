@@ -1,5 +1,5 @@
 import Icon from "@/components/atom/Icon";
-import SchoPackLogo from "@/components/atom/Logo";
+import Logo from "@/components/atom/Logo";
 import {
   faHouseUser,
   faUsers,
@@ -33,7 +33,7 @@ export default function Header() {
     <header className="fixed top-4 left-0 w-full px-5 lg:translate-x-10 z-100 md:w-fit lg:w-fit">
       <div className="flex items-center justify-between gap-4 bg-white border border-slate-200 px-5 py-2.5 rounded-full dark:bg-zinc-800 dark:border-zinc-700 shadow-sm">
         {/* Logo */}
-        <SchoPackLogo className="text-slate-600 dark:text-zinc-100" />
+        <Logo className="text-zinc-700 dark:text-zinc-100" />
 
         {/* Navegación Desktop */}
         <nav className="hidden items-center gap-6 md:flex">
@@ -41,7 +41,7 @@ export default function Header() {
             <Link
               key={option.label}
               href={option.href}
-              className="flex items-center gap-1.5 font-semibold text-zinc-700 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white text-sm transition-colors"
+              className="flex items-center gap-1.5 font-semibold text-zinc-700 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white text-md transition-colors"
             >
               <Icon icon={option.icon} className={option.iconClass} />
               <span>{option.label}</span>

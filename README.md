@@ -1,8 +1,8 @@
-# 🎓 SIGACE — Frontend
+# 🎓 NOESIG — Frontend
 
 ### Sistema Inteligente de Gestión Académica y Control de Estudios
 
-**SIGACE** es una solución integral diseñada para la automatización de procesos administrativos y académicos en instituciones educativas. Esta aplicación web centraliza la información de estudiantes, docentes y representantes bajo una interfaz moderna, intuitiva, responsiva y de alta fidelidad visual.
+**NEOSIG** es una solución integral diseñada para la automatización de procesos administrativos y académicos en instituciones educativas. Esta aplicación web centraliza la información de estudiantes, docentes y representantes bajo una interfaz moderna, intuitiva, responsiva y de alta fidelidad visual.
 
 ---
 

@@ -11,7 +11,7 @@
  */
 export default function ToggleSimple({ label, value, onChange, name }) {
   return (
-    <label className="flex cursor-pointer items-center justify-between rounded-xl transition-all">
+    <label className="flex flex-col cursor-pointer rounded-xl transition-all gap-2">
       <span className="text-sm font-bold text-slate-700">{label}</span>
 
       <div className="relative">

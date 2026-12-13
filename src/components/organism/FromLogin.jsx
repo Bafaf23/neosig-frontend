@@ -3,7 +3,9 @@ import Button from "@/components/atom/Button";
 import Input from "@/components/atom/Input";
 import InputPass from "@/components/atom/InputPass";
 import Links from "@/components/atom/Links";
+import ToggleSimple from "../atom/ToggleSimple";
 import { useRemember } from "@/context/RememberContext";
+import Link from "next/link";
 import { login } from "@/services/auth/login";
 import {
   faArrowAltCircleDown,
@@ -54,51 +56,62 @@ export default function FromLogin({ schoolName }) {
       return;
     }
 
-    const data = await login(formData);
+    try {
+      const data = await login(formData);
 
-    if (data.error) {
-      toast.error(data.error);
-      setLoading(false);
-      return;
-    } else if (data.mustChangePassword === true) {
-      sessionStorage.setItem("user", JSON.stringify(data));
-      toast.loading("La contraseña debe ser cambiada");
-      router.push("/force-password-change");
-      toast.dismiss();
-    } else {
-      if (formData.rememberMe) {
-        const dataUser = {
-          name: data?.user?.name,
-          email: formData.email,
-        };
-        localStorage.setItem("rememberedUser", JSON.stringify(dataUser));
-      }
-      sessionStorage.setItem("user", JSON.stringify(data));
-      const role = data?.user?.role;
-
-      toast.success("Inicio de sesión exitoso");
-
-      if (role === "director" || role === "gestion" || role === "subdirector") {
-        router.push(`/dashboard/administrador`);
+      if (data.error) {
+        toast.error(data.error);
+        setLoading(false);
+        return;
+      } else if (data.mustChangePassword === true) {
+        sessionStorage.setItem("user", JSON.stringify(data));
+        toast.loading("La contraseña debe ser cambiada");
+        router.push("/force-password-change");
+        toast.dismiss();
       } else {
-        router.push(`/dashboard/${role}`);
+        if (formData.rememberMe) {
+          const dataUser = {
+            name: data?.user?.name,
+            email: formData.email,
+          };
+          localStorage.setItem("rememberedUser", JSON.stringify(dataUser));
+        }
+        sessionStorage.setItem("user", JSON.stringify(data));
+        const role = data?.user?.role;
+
+        toast.success("Inicio de sesión exitoso");
+
+        if (
+          role === "director" ||
+          role === "gestion" ||
+          role === "subdirector"
+        ) {
+          router.push(`/dashboard/administrador`);
+        } else {
+          router.push(`/dashboard/${role}`);
+        }
       }
+    } catch (error) {
+      console.error(error);
+      toast.error(
+        "Ocurrio un error al intentar verificarte, intentalo de nuevo.",
+      );
+      setLoading(false);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   return (
     <div>
-      <div className="mb-7 space-y-1.5">
+      <div className="mb-4 space-y-1.5">
         <div className="flex items-center justify-center gap-2">
           <p className="text-md font-extrabold text-transparent bg-linear-to-l to-amber-500 via-orange-500 from-cyan-500 bg-clip-text w-fit">
-            SIGCE
+            NEOSIG
           </p>
         </div>
         <div className="font-bold text-slate-800 dark:text-zinc-400 uppercase text-center">
-          {schoolName
-            ? `control de estudio ${schoolName}`
-            : "sistema adminstrativo"}
+          {schoolName ? `control de estudio ${schoolName}` : "Administradores"}
         </div>
         {hasRememberedUser ? (
           <div className="flex items-center gap-5">
@@ -125,7 +138,6 @@ export default function FromLogin({ schoolName }) {
           </h1>
         )}
       </div>
-
       <form onSubmit={handleSubmit} className="space-y-6">
         {hasRememberedUser ? (
           <InputPass
@@ -170,7 +182,7 @@ export default function FromLogin({ schoolName }) {
             </Button>
           ) : (
             <>
-              <div className="flex items-center gap-2">
+              {/*   <div className="flex items-center gap-2">
                 <input
                   type="checkbox"
                   id="remember"
@@ -185,7 +197,13 @@ export default function FromLogin({ schoolName }) {
                 >
                   Recordarme
                 </label>
-              </div>
+              </div> */}
+              <ToggleSimple
+                label="Recuerdame"
+                onChange={handleChange}
+                value={formData.rememberMe}
+                name="rememberMe"
+              />
             </>
           )}
 
@@ -205,6 +223,22 @@ export default function FromLogin({ schoolName }) {
           {loading ? "Verificando..." : "Iniciar Sesión"}
         </Button>
       </form>
+      <div className="mt-6 space-y-2 text-center">
+        <p className="text-zinc-500 dark:text-zinc-400 text-xs">
+          Al usar el sistema usted acepta los{" "}
+          <Link
+            href="/legal"
+            className="font-semibold text-zinc-700 dark:text-zinc-200 hover:text-orange-600 dark:hover:text-orange-400 underline-offset-4 hover:underline transition-colors"
+          >
+            Términos y condiciones
+          </Link>{" "}
+          del mismo.
+        </p>
+
+        <p className="text-zinc-400 dark:text-zinc-500 text-xs">
+          © {new Date().getFullYear()} NEOSIG. Todos los derechos reservados.
+        </p>
+      </div>
     </div>
   );
 }
