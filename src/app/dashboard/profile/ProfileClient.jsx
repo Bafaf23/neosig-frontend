@@ -70,12 +70,6 @@ export default function ProfileClient() {
 
   const baseTitium = `${inicial}${numberSIG}${year}XXXX`;
 
-  const portadaRole = {
-    student: "/portada-estudiante.jpeg",
-    administrador: "/portada-ad.jpeg",
-    teacher: "portada-docente.jpeg",
-  };
-
   const optionsSys = [
     {
       name: "Cambiar tema",
@@ -97,8 +91,6 @@ export default function ProfileClient() {
     },
   ];
 
-  const srcPortada = portadaRole[user?.role] || "/portada.jpeg";
-
   return (
     <div className="flex flex-col space-y-4 h-full md:px-15 px-5">
       {/* HEADER PRINCIPAL - ADAPTADO A ZINC / ORANGE */}
@@ -106,7 +98,7 @@ export default function ProfileClient() {
         {/* Foto portada con altura controlada en lugar de porcentajes */}
         <div className="relative bg-zinc-700 rounded-2xl h-36 sm:h-48 md:h-56 overflow-hidden">
           <Image
-            src={srcPortada || "/portada.jpeg"}
+            src={"/fondo.jpeg"}
             alt={`Portada de perfil para ${user?.role || "usuario"} en SIGACE`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 800px"
