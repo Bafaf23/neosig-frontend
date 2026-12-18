@@ -4,17 +4,24 @@ import Input from "@/components/atom/Input";
 import InputPass from "@/components/atom/InputPass";
 import Links from "@/components/atom/Links";
 import ToggleSimple from "../atom/ToggleSimple";
+import Image from "next/image";
 import { useRemember } from "@/context/RememberContext";
 import Link from "next/link";
 import { login } from "@/services/auth/login";
 import {
   faArrowAltCircleDown,
+  faArrowRotateBack,
+  faChartBar,
   faKey,
+  faOtter,
+  faTachometerAltAverage,
+  faTooth,
   faarrowRotateLeft,
 } from "@fortawesome/free-solid-svg-icons";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
+import { faReact } from "@fortawesome/free-brands-svg-icons";
 
 export default function FromLogin({ schoolName }) {
   const { rememberUser, hasRememberedUser, forgetUser } = useRemember();
@@ -51,7 +58,7 @@ export default function FromLogin({ schoolName }) {
     e.preventDefault();
     setLoading(true);
     if (!formData.email) {
-      toast.error("Los campos no pueden estar vacios");
+      toast.error("Los campos no pueden estar vacíos");
       setLoading(false);
       return;
     }
@@ -94,7 +101,7 @@ export default function FromLogin({ schoolName }) {
     } catch (error) {
       console.error(error);
       toast.error(
-        "Ocurrio un error al intentar verificarte, intentalo de nuevo.",
+        "Ocurrió un error al intentar verificarte, inténtalo de nuevo.",
       );
       setLoading(false);
     } finally {
@@ -105,17 +112,9 @@ export default function FromLogin({ schoolName }) {
   return (
     <div>
       <div className="mb-4 space-y-1.5">
-        <div className="flex items-center justify-center gap-2">
-          <p className="text-md font-extrabold text-transparent bg-linear-to-l to-amber-500 via-orange-500 from-cyan-500 bg-clip-text w-fit">
-            NEOSIG
-          </p>
-        </div>
-        <div className="font-bold text-slate-800 dark:text-zinc-400 uppercase text-center">
-          {schoolName ? `control de estudio ${schoolName}` : "Administradores"}
-        </div>
         {hasRememberedUser ? (
           <div className="flex items-center gap-5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-500 dark:bg-orange-600 text-white dark:text-orange-100">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-tertiary dark:bg-secundary text-white dark:text-orange-100">
               <h2 className="text-2xl font-extrabold">
                 {rememberUser.name.split("")[0]}
               </h2>
@@ -123,7 +122,7 @@ export default function FromLogin({ schoolName }) {
             <div className="flex gap-2 mt-2">
               <h1 className="text-2xl font-extrabold text-zinc-800 dark:text-zinc-300 ">
                 Hola,{" "}
-                <span className="capitalize  text-zinc-900 dark:text-zinc-100">
+                <span className="capitalize  text-primery dark:text-zinc-100">
                   {hasRememberedUser ? rememberUser.name : ""}
                 </span>
                 <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
@@ -133,9 +132,14 @@ export default function FromLogin({ schoolName }) {
             </div>
           </div>
         ) : (
-          <h1 className="mb-2 text-2xl text-center font-extrabold uppercase text-zinc-900 dark:text-white">
-            Inicia sesion en tu cuenta
-          </h1>
+          <>
+            <h1 className="mb-2 text-2xl text-center font-extrabold capitalize text-zinc-900 dark:text-white">
+              Inicia sesión
+            </h1>
+            <p className="text-center text-zinc-400">
+              Accede a tu cuenta y empieza la gestión
+            </p>
+          </>
         )}
       </div>
       <form onSubmit={handleSubmit} className="space-y-6">
@@ -174,49 +178,57 @@ export default function FromLogin({ schoolName }) {
         <div className="flex justify-between mt-8 items-center">
           {hasRememberedUser ? (
             <Button
-              classNameBtn="text-sm text-orange-400 hover:text-orange-500 dark:text-orange-400 dark:hover:text-orange-300 cursor-pointer"
+              classNameBtn="text-sm text-zinc-400 hover:text-secundary dark:text-secundary dark:hover:text-orange-300 cursor-pointer"
               onClick={forgetUser}
-              icon={faArrowAltCircleDown}
+              icon={faArrowRotateBack}
             >
               {"Cambiar de Cuenta"}
             </Button>
           ) : (
             <>
-              {/*   <div className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  id="remember"
-                  name="rememberMe"
-                  checked={formData.rememberMe}
-                  onChange={handleChange}
-                  className="w-4 h-4 rounded border-slate-300 dark:border-zinc-700 text-orange-600 focus:ring-orange-500 cursor-pointer bg-white dark:bg-zinc-800"
-                />
-                <label
-                  htmlFor="remember"
-                  className="text-slate-600 dark:text-zinc-300 cursor-pointer select-none font-medium"
-                >
-                  Recordarme
-                </label>
-              </div> */}
-              <ToggleSimple
-                label="Recuerdame"
-                onChange={handleChange}
-                value={formData.rememberMe}
-                name="rememberMe"
-              />
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="relative flex items-center justify-center">
+                    <input
+                      type="checkbox"
+                      id="remember"
+                      name="rememberMe"
+                      checked={formData.rememberMe}
+                      onChange={handleChange}
+                      className="peer appearance-none w-4 h-4 rounded border-2 border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 checked:bg-primery checked:border-primery focus:outline-none focus:ring-2 focus:ring-primery/30 transition-all cursor-pointer"
+                    />
+                    <svg
+                      className="w-3 h-3 text-white absolute pointer-events-none opacity-0 peer-checked:opacity-100 transition-opacity"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </div>
+
+                  <label
+                    htmlFor="remember"
+                    className="text-zinc-500 dark:text-zinc-300 cursor-pointer select-none font-medium"
+                  >
+                    Recordarme
+                  </label>
+                </div>
+              </div>
             </>
           )}
 
           <Links
-            icon={faKey}
             direction="/resetpass"
-            className="text-sm font-semibold text-cyan-600 hover:text-cyan-700 dark:text-cyan-400 dark:hover:text-cyan-300 text-center md:text-left gap-2"
+            className="text-sm font-semibold text-primery hover:text-blue-600 dark:hover:text-cyan-300 text-center md:text-left gap-2"
             label={"¿Olvidaste tu contraseña?"}
           ></Links>
         </div>
         <Button
-          classNameBtn=" bg-orange-600 hover:bg-orange-700 dark:bg-orange-600 dark:hover:bg-orange-500 text-white py-4 w-full flex justify-center items-center gap-2 shadow-md dark:shadow-none"
-          icon={faKey}
+          classNameBtn="bg-secundary hover:bg-cyan-500 text-white py-4 w-full flex justify-center items-center gap-2 shadow-md dark:shadow-none"
           type="submit"
           disabled={loading}
         >
@@ -228,7 +240,7 @@ export default function FromLogin({ schoolName }) {
           Al usar el sistema usted acepta los{" "}
           <Link
             href="/legal"
-            className="font-semibold text-zinc-700 dark:text-zinc-200 hover:text-orange-600 dark:hover:text-orange-400 underline-offset-4 hover:underline transition-colors"
+            className="font-semibold text-zinc-700 dark:text-zinc-200 hover:text-secundary underline-offset-4 hover:underline transition-colors"
           >
             Términos y condiciones
           </Link>{" "}

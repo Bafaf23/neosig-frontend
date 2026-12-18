@@ -52,16 +52,9 @@ export default function FormForgot() {
   };
 
   return (
-    <div className="w-full">
-      <Link
-        href={"/login"}
-        className="group inline-flex text-slate-500 transition-colors hover:text-cyan-600 dark:text-slate-400 mb-4 font-medium"
-      >
-        Iniciar secion
-      </Link>
-
-      <div className="mb-8 space-y-2">
-        <h1 className="text-2xl font-extrabold uppercase text-orange-500 tracking-tight">
+    <div className="w-full space-y-5">
+      <div className="space-y-2 text-center">
+        <h1 className="text-3xl  font-extrabold text-tertiary tracking-tight">
           Recupera tu acceso
         </h1>
         {/* Botón para volver al login */}
@@ -84,7 +77,7 @@ export default function FormForgot() {
         />
 
         <Button
-          classNameBtn="w-full bg-orange-600 hover:bg-orange-700 text-white py-4 rounded-2xl font-bold shadow-lg shadow-orange-200 dark:shadow-orange-500/30 transition-all flex justify-center items-center gap-2"
+          classNameBtn="w-full bg-secundary hover:bg-cyan-600 text-white py-4 rounded-2xl font-bold transition-all flex justify-center items-center gap-2"
           icon={faKey}
           type="submit"
           disabled={loading}

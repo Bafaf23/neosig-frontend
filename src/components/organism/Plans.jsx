@@ -1,167 +1,140 @@
 import Label from "../atom/Label";
 import Icon from "@/components/atom/Icon";
+import { fa500px } from "@fortawesome/free-brands-svg-icons";
 import {
   faBlackboard,
   faBook,
   faBuildingColumns,
   faCalendar,
+  faCheckCircle,
+  faCheckToSlot,
   faFileCircleCheck,
+  faPumpMedical,
+  faPumpSoap,
   faUpload,
+  faUpLong,
   faUserPlus,
+  faUsers,
 } from "@fortawesome/free-solid-svg-icons";
 import Image from "next/image";
 
 export default function Plans() {
-  const services = [
+  const funtions = [
     {
-      type: "SIG",
-      name: "Autenticación",
-      description: "Accede al sistema según tu rol y permisos.",
-      icon: faBuildingColumns,
-      class: "text-cyan-500",
-      tab: "Base",
-      classTab: "bg-cyan-500/30",
-    },
-    {
-      type: "SIG",
-      name: "Config. del año escolar",
-      icon: faCalendar,
+      icon: faCheckToSlot,
+      titel: "Gestión de Calificaciones",
+      subTitel: "Carga y audita las calificaciones",
       description:
-        "Inicia, cierra y controla el período académico y las inscripciones con mayor organización.",
-      class: "text-teal-500 dark:text-teal-400",
-      tab: "Base",
-      classTab: "bg-teal-500/30",
+        "Los profesores registran las calificaciones de forma rápida e intuitiva. Coordinación audita y aprueba cada registro en tiempo real.",
+      tags: ["Control por momentos y períodos escolares"],
+      des: {
+        name: "Momento 2 - Evaluaciones",
+        desc1: "Matemática: 18pts -",
+        status1: "carga completa",
+        status2: "pendiente por auditoría",
+        desc2: "Física: 16pts -",
+      },
     },
     {
-      type: "SIG",
-      name: "Carga de calificaciones",
-      icon: faUpload,
-      description: "Carga calificaciones en un clic y sin complicaciones.",
-      class: "text-rose-500 dark:text-rose-400",
-      tab: "Base",
-      classTab: "bg-rose-500/30",
-    },
-    {
-      type: "SIG",
-      name: "Planes de evaluación",
-      icon: faBlackboard,
-      description:
-        "Diseña y carga la planificación de actividades para cada asignatura y período académico.",
-      class: "text-indigo-500 dark:text-indigo-400",
-      tab: "Base",
-      classTab: "bg-indigo-500/30",
-    },
-    {
-      type: "SIG",
-      name: "Planilla de inscripción (clase I)",
       icon: faFileCircleCheck,
+      titel: "Documentos y Reportes MPPE EMG-31059",
+      subTitel: "Constancias y actas al instante",
       description:
-        "Genera, en un solo clic, el comprobante interno de cada inscripción formalizada.",
-      class: "text-emerald-500 dark:text-emerald-400",
-      tab: "ápice",
-      classTab: "bg-emerald-500/30",
+        "Emisión ágil de constancias de estudios, boletines de calificaciones, acta de evaluación final lista para control académico, sin retrasos.",
+      tags: ["Formatos personalizados del MPPE"],
+      des: {
+        name: "Constancia de estudio generada",
+        desc1: "Estudiante: Pedro Ramírez",
+        desc2: "Formato Oficial MPPE - Descargar PDF",
+      },
     },
     {
-      type: "SIG",
-      name: "Lista de sección (clase I)",
-      icon: faFileCircleCheck,
+      icon: faUsers,
+      titel: "Control Administrativo & Matrícula",
+      subTitel: "Matrícula y control de expedientes",
       description:
-        "Entrega la lista de sección a cada profesor de forma rápida y ordenada.",
-      class: "text-emerald-500 dark:text-emerald-400",
-      tab: "ápice",
-      classTab: "bg-emerald-500/30",
+        "Organiza el censo escolar, secciones, períodos activos y el historial académico de cada estudiante en expedientes digitales seguros y accesibles.",
+      tags: ["Historial escolar centralizado", "La información es tuya"],
+      des: {
+        name: "Expediente estudiantil",
+        desc1: "Sección: 4to - A - 32 Alumnos",
+        desc2: "Estatus: inscrito activo 2026-2027",
+      },
     },
-    {
-      type: "MPPE",
-      name: "Reporte final del rendimiento estudiantil (clase E)",
-      icon: faFileCircleCheck,
-      description: "Envía a la zona educativa el RFRE en tiempo récord.",
-      class: "text-emerald-500 dark:text-emerald-400",
-    },
-    {
-      type: "SIG",
-      name: "Boletas (clase I)",
-      class: "text-emerald-500 dark:text-emerald-400",
-      icon: faBook,
-      description:
-        "Deja que los estudiantes descarguen sus calificaciones en un clic, sin largas filas ni procesos manuales.",
-      tab: "ápice",
-      classTab: "bg-emerald-500/30",
-    },
-    {
-      type: "SIG",
-      name: "Inscripción online",
-      class: "text-amber-500 dark:text-amber-400",
-      description:
-        "Automatiza la carga de nuevos ingresos y acelera la inscripción online con menos esfuerzo y más control.",
-      icon: faUserPlus,
-      tab: "ápice",
-      classTab: "bg-amber-500/30",
-    },
-    /* {
-      name: "Carga de datos",
-      icon: faUserPlus,
-      description:
-        "",
-      class: "text-amber-500 dark:text-amber-400",
-    }, */
   ];
 
   return (
-    <section id="planes" className="px-6 py-16">
+    <section id="planes" className="px-6 py-16 w-full">
       {/* Encabezado */}
-      <div className="mx-auto mb-12 max-w-7xl">
-        <h2 className="mb-2 text-sm font-bold tracking-widest text-cyan-500 uppercase">
-          Servicios y Módulos
-        </h2>
-        <h3 className="text-3xl font-black text-cyan-600 sm:text-4xl dark:text-zinc-100">
-          Sé tú quien decida qué usar
-        </h3>
-        <p className="mt-4 max-w-2xl text-slate-500 dark:text-zinc-300">
-          Inicias con nuestro módulo base e integras únicamente los servicios
-          opcionales que tu institución realmente necesita.
+      <div className="mb-12 text-center max-w-2xl mx-auto">
+        <div>
+          <Label className="bg-primery/30 text-primery">
+            {"Funciones claves"}
+          </Label>
+          <h2 className="mt-3 text-5xl font-extrabold  text-tertiary">
+            Todo lo que tu liceo necesita en un solo lugar
+          </h2>
+        </div>
+        <p className="mt-4 text-slate-500 dark:text-zinc-300">
+          Herramientas pensadas y desarrolladas para la gestión ágil del
+          personal docente, administrativo, estudiantes y representantes.
         </p>
       </div>
 
       <div className="mx-auto max-w-7xl space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          {services.map((service) => (
+          {funtions.map((f, index) => (
             <div
-              key={service.name}
-              className={`relative p-6 flex flex-col justify-between rounded-3xl border-2 dark:bg-zinc-900 bg-white transition-all hover:-translate-y-1 overflow-hidden ${service.class}`}
+              key={index++}
+              className={`relative p-6 flex flex-col justify-between rounded-3xl border border-zinc-200 dark:bg-zinc-900 bg-white transition-all hover:-translate-y-1 overflow-hidden shadow`}
             >
-              {service.type === "MPPE" ? (
-                <div className="absolute -bottom-6 -right-6 h-45 w-45 pointer-events-none select-none z-0">
-                  <Image
-                    src="/mppe.png"
-                    alt="Sello MPPE Venezuela"
-                    fill
-                    sizes="160px"
-                    className="object-contain opacity-10"
-                  />
-                </div>
-              ) : null}
-              <div>
+              <div className="space-y-4">
+                {/* titulo icono */}
                 <div className="flex items-start gap-4 ">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-100 dark:bg-zinc-700 text-slate-700 dark:text-zinc-200">
-                    <Icon icon={service.icon} className="text-xl" />
+                    <Icon icon={f.icon} className="text-xl" />
                   </div>
                   <div className="w-full">
                     <div className="flex gap-2 items-center justify-between">
-                      <h5 className="text-lg font-bold text-slate-800 dark:text-zinc-100">
-                        {service.name}
+                      <h5 className="text-xl font-extrabold text-slate-800 dark:text-zinc-100">
+                        {f.titel}
                       </h5>
-                      {service.type && (
-                        <Label className={service.classTab}>
-                          {service.tab}
-                        </Label>
-                      )}
                     </div>
-                    <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400 leading-relaxed">
-                      {service.description}
+                  </div>
+                </div>
+                {/* descripcion */}
+                <div>
+                  <p className="text-lg font-bold text-slate-800 dark:text-zinc-100">
+                    {f.subTitel}
+                  </p>
+                  <p className="mt-1 text-md text-slate-500 dark:text-zinc-400 leading-relaxed">
+                    {f.description}
+                  </p>
+                </div>
+                <div className="p-5 border border-zinc-200 rounded-2xl space-y-2">
+                  <h3 className="text-tertiary font-bold capitalize">
+                    {f.des.name}
+                  </h3>
+                  <div className="text-zinc-500">
+                    <p>
+                      {f.des.desc1}{" "}
+                      <span className="text-green-700">{f.des.status1}</span>
+                    </p>
+                    <p>
+                      {f.des.desc2}{" "}
+                      <span className="text-amber-500">{f.des.status2}</span>
                     </p>
                   </div>
                 </div>
+                {f.tags.map((tag) => (
+                  <Label
+                    key={tag}
+                    className="text-zinc-400 text-xs"
+                    icon={faCheckCircle}
+                  >
+                    {tag}
+                  </Label>
+                ))}
               </div>
             </div>
           ))}

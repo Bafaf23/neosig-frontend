@@ -55,7 +55,7 @@ export default function DashboardStudentPage() {
       <section className="grid md:grid-cols-2 gap-3">
         <InfoCard
           label="Año"
-          value={sectionData?.section.year.name ?? "No asignado"}
+          value={sectionData?.section?.year.name ?? "No asignado"}
           icon={faLayerGroup}
           colorClass="bg-orange-500/50 text-orange-600"
           description="Este es el año en el que estás cursando actualmente"
@@ -63,7 +63,7 @@ export default function DashboardStudentPage() {
 
         <InfoCard
           label="Sección"
-          value={sectionData?.section.name ?? "N/A"} // Asumo que el servicio también traerá la sección dinámica
+          value={sectionData?.section?.name ?? "N/A"} // Asumo que el servicio también traerá la sección dinámica
           icon={faChalkboardUser}
           colorClass="bg-green-500/50 text-green-600"
           description="Esta es la sección a la que perteneces"

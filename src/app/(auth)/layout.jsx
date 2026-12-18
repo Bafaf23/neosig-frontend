@@ -1,33 +1,64 @@
-"use client";
-import Button from "@/components/atom/Button";
-import VersionTag from "@/components/atom/VersionTag";
 import { RememberProvider } from "@/context/RememberContext";
-import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import Image from "next/image";
-import Link from "next/link";
 import { Toaster } from "react-hot-toast";
+import { headers } from "next/headers";
+import Link from "next/link";
 
-export default function AuthLayout({ children }) {
+async function getSchoolName(subdomain) {
+  if (!subdomain) return null;
+  try {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/schools/check/${subdomain}`,
+      { cache: "no-store" },
+    );
+
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data.school_name.slice(5);
+  } catch (error) {
+    return null;
+  }
+}
+
+export default async function AuthLayout({ children }) {
+  const headerList = await headers();
+  const subdomain = headerList.get("x-school-subdomain");
+  const schoolName = await getSchoolName(subdomain);
+
   return (
     <RememberProvider>
-      {/* 1. Quitamos bg-slate-100 de aquí para que no tape el fondo */}
-      <div className="relative flex min-h-dvh w-full md:px-16">
-        {/* 2. Fondo en z-0 (en lugar de -z-10) para que quede encima del body pero debajo del formulario */}
-        <div className="fixed inset-0 z-0 overflow-hidden bg-[#1B6684]">
+      <div className="relative flex min-h-dvh w-full">
+        <div className="fixed inset-0 z-0 overflow-hidden ">
           <Image
-            src="/SIGMEDIA-v7.webp"
+            src="/fondo.jpeg"
             alt="Fondo Sigace"
             quality={100}
             unoptimized
-            className="object-cover object-bottom-left"
+            className="object-cover"
             priority
             fill
           />
         </div>
 
         {/* 4. Formulario en z-10 para estar siempre encima del fondo */}
-        <div className="relative z-10 flex w-full items-center justify-center md:justify-end">
-          <section className="w-full max-w-xl md:rounded-3xl border border-slate-200 bg-white p-8 shadow-xl dark:border-zinc-700 dark:bg-zinc-800 dark:shadow-2xl md:p-16 flex items-center justify-center h-full md:h-fit">
+        <div className="relative z-10 flex w-full items-center justify-center">
+          <section className="w-full flex-col max-w-xl md:rounded-3xl border border-slate-200 bg-white p-8 shadow-xl dark:border-zinc-700 dark:bg-zinc-800 dark:shadow-2xl md:p-16 flex items-center justify-center h-full md:h-fit">
+            <Link href="/login">
+              <div className="flex items-center justify-center overflow-hidden mb-10">
+                <Image
+                  src="/logo.png"
+                  alt="Noesig - Gestión Académica & Administrativa"
+                  width={420}
+                  height={120}
+                  priority
+                  className="w-32 sm:w-50 h-auto object-contain -my-10 sm:-my-12"
+                />
+                <div className="border-l border h-10 mr-4 rounded-full border-zinc-300 " />
+                <div className="font-bold text-slate-800 dark:text-zinc-400 text-center text-lg md:text-2xl">
+                  {schoolName ? `${schoolName}` : "Administradores"}
+                </div>
+              </div>
+            </Link>
             {children}
           </section>
         </div>

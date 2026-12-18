@@ -4,64 +4,76 @@ import {
   faHouseUser,
   faUsers,
   faStar,
+  faChevronCircleLeft,
+  faChevronCircleDown,
+  faCircleChevronDown,
+  faChevronDown,
 } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 
-const options = [
+const NAV_OPTIONS = [
   {
     label: "Inicio",
-    icon: faHouseUser,
     href: "#hero",
-    iconClass: "text-[#1ED4ED]",
   },
   {
-    label: "Nosotros",
-    icon: faUsers,
+    label: "Sobre el proyecto",
     href: "#nosotros",
-    iconClass: "text-[#1FED92]",
   },
   {
-    label: "Servicios",
-    icon: faStar,
+    label: "Funciones",
     href: "#planes",
-    iconClass: "text-[#EDAB1F]",
+  },
+  {
+    label: "Servicios para liceo",
+    href: "#",
+    icon: faChevronDown,
   },
 ];
 
 export default function Header() {
   return (
-    <header className="fixed top-4 left-0 w-full px-5 lg:translate-x-10 z-100 md:w-fit lg:w-fit">
-      <div className="flex items-center justify-between gap-4 bg-white border border-slate-200 px-5 py-2.5 rounded-full dark:bg-zinc-800 dark:border-zinc-700 shadow-sm">
+    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white shadow-sm backdrop-blur-xs dark:border-zinc-700 dark:bg-zinc-900/95">
+      <div className="flex items-center justify-between gap-4 px-4 py-2.5 md:px-15 ">
         {/* Logo */}
-        <Logo className="text-zinc-700 dark:text-zinc-100" />
+        <Link
+          href="/"
+          aria-label="Ir al inicio"
+          className="shrink-0 overflow-hidden"
+        >
+          <Logo />
+        </Link>
 
         {/* Navegación Desktop */}
-        <nav className="hidden items-center gap-6 md:flex">
-          {options.map((option) => (
+        <nav
+          aria-label="Navegación principal"
+          className="hidden items-center gap-2 md:flex md:flex-1"
+        >
+          {NAV_OPTIONS.map((option) => (
             <Link
               key={option.label}
               href={option.href}
-              className="flex items-center gap-1.5 font-semibold text-zinc-700 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white text-md transition-colors"
+              className="text-sm font-semibold px-4 py-1 rounded-xl text-zinc-500 transition-colors hover:text-zinc-700 lg:text-base dark:text-zinc-200 dark:hover:text-white flex items-center gap-2"
             >
-              <Icon icon={option.icon} className={option.iconClass} />
               <span>{option.label}</span>
+              {option.icon && <Icon icon={option.icon} />}
             </Link>
           ))}
         </nav>
-
-        {/* Acción Principal */}
-        <div className="flex items-center gap-2">
-          <Link
-            href="consult"
-            className="bg-emerald-500 rounded-full px-5 py-3 font-semibold text-white text-sm hover:bg-emerald-600 active:scale-95 transition-all shadow-sm"
-          >
-            Consulta
-          </Link>
+        {/* Acciones principales */}
+        <div className="flex shrink-0 items-center gap-4">
           <Link
             href="/login"
-            className="bg-orange-500 rounded-full px-5 py-3 font-semibold text-white text-sm hover:bg-orange-600 active:scale-95 transition-all shadow-sm"
+            className="px-3.5 py-2 font-semibold text-zinc-500  transition-all rounded- hover:text-zinc-700"
           >
-            Entrar
+            Iniciar sesión
+          </Link>
+          <Link
+            href="https://wa.me/+5804241736193"
+            target="_black"
+            className="rounded-2xl bg-primery px-3.5 py-2 font-semibold text-white shadow-sm transition-all hover:bg-blue-800 active:scale-95 sm:px-5 sm:py-2.5 "
+          >
+            Iniciar cotizacion
           </Link>
         </div>
       </div>
