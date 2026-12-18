@@ -22,23 +22,23 @@ export default function CardState({
   className = "",
   colorTitle = "text-slate-800 dark:text-zinc-200",
   colorInfo = "text-cyan-500",
-  colorIcon = "text-[#529199]",
+  colorIcon = "bg-red-300",
   message,
 }) {
   return (
     <div
-      className={`w-full rounded-3xl border border-slate-100 bg-white dark:bg-zinc-800 dark:border-zinc-700 p-6 shadow-sm transition-all hover:shadow-md ${className}`}
+      className={`rounded-3xl border border-slate-100 bg-white dark:bg-zinc-800 dark:border-zinc-700 p-6 shadow-sm transition-all hover:shadow-md ${className}`}
     >
       {/* Cabecera: Icono + Título */}
       <div className="flex items-center justify-between gap-3 mb-2">
-        <h2 className={`text-xl font-bold tracking-tight ${colorTitle}`}>
+        <h2 className={`text-2xl font-bold tracking-tight ${colorTitle}`}>
           {title}
         </h2>
         {icon && (
           <div
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${colorIcon}`}
+            className={`flex shrink-0 h-10 w-10 items-center justify-center rounded-xl ${colorIcon}`}
           >
-            <Icon icon={icon} className="text-xl" />
+            <Icon icon={icon} className="text-2xl" />
           </div>
         )}
       </div>

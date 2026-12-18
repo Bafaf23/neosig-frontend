@@ -4,7 +4,10 @@
 
 /* Conexión de la fuente Arturo para Tailwind v4 */
 @theme {
-  --font-arturo: var(--font-arturo, sans-serif);
+  --color-primery: #0044db;
+  --color-secundary: #00d8f6;
+  --color-tertiary: #09143c;
+  --color-acento: #d4ff00;
 }
 
 @layer base {

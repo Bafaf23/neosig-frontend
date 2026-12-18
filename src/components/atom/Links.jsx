@@ -23,7 +23,7 @@ export default function Links({
 }) {
   return (
     <Link href={direction} className={className}>
-      <Icon icon={icon} className={classNameIcon} />
+      {icon && <Icon icon={icon} className={classNameIcon} />}
       {label}
     </Link>
   );

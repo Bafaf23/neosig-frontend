@@ -1,9 +1,11 @@
 import Icon from "@/components/atom/Icon";
 import Label from "@/components/atom/Label";
+import Image from "next/image";
 import {
   faRecycle,
   faHandshake,
   faEye,
+  faCheck,
 } from "@fortawesome/free-solid-svg-icons";
 
 export default function About() {
@@ -17,93 +19,120 @@ export default function About() {
     {
       icono: faEye,
       titulo: "Transparencia",
-      desc: "Procesos auditables en tiempo real, donde podrás auditar y contactarnos ante cualquier duda.",
-      colorClass: "text-amber-400 border-amber/30 group-hover:bg-amber/10",
+      desc: "Procesos auditables en tiempo real, donde podrás supervisar y contactarnos ante cualquier duda.",
+      colorClass:
+        "text-amber-500 border-amber-500/30 group-hover:bg-amber-500/10",
     },
     {
       icono: faRecycle,
-      titulo: "Ecologico",
-      desc: "Comprometidos con el medio ambiente prescindimos del papel para proteger el planeta.",
-      colorClass: "text-green-500 border-green/30 group-hover:bg-green/10",
+      titulo: "Ecológico",
+      desc: "Comprometidos con el medio ambiente, prescindimos del papel para proteger el planeta.",
+      colorClass:
+        "text-emerald-500 border-emerald-500/30 group-hover:bg-emerald-500/10",
     },
   ];
 
   return (
-    <section id="nosotros" className="px-5 py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+    <section id="nosotros" className="px-5 py-15 md:px-12">
+      <div className="flex flex-col space-y-16">
+        {/* Historia y Valores en 2 columnas */}
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Columna Izquierda: Historia y Problema */}
           <div className="lg:col-span-6">
-            <div className="mb-6 space-y-2">
-              <Label className="bg-[#EDAB1F]/20 text-orange-600 dark:text-orange-300">
-                Sobre el Proyecto
-              </Label>
-              <h3 className="text-3xl font-black tracking-tight text-[#ED781F] md:text-4xl">
-                Un sueño, las bases del mañana
-              </h3>
-              <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
-                Una hoja de cálculo (
+            <div className="space-y-5">
+              <div>
+                <Label className="bg-primery/20 text-primery">
+                  Sobre el Proyecto
+                </Label>
+                <h3 className="text-3xl font-black tracking-tight text-tertiary md:text-4xl mt-3">
+                  Nacimos para hacer la vida escolar más facil y gestionarla de
+                  forma rapida y precisa.
+                </h3>
+              </div>
+              <p className="text-lg font-medium text-zinc-500 dark:text-zinc-400">
+                NeoSig surge como la solocion definitiva a la carga
+                administrativa y academica de los liceos{" "}
                 <span className="font-bold text-zinc-700 dark:text-zinc-200">
-                  .xls
-                </span>
-                ) fue el punto de partida para crear el software más completo
-                para la administración de un liceo.
+                  Venezolano.
+                </span>{" "}
+                Unificamos el flujo de trabajo fragmentados en una sola
+                plataforma intuitiva, agil y transparente, donde cada directivo,
+                docente, estudiante, profesor y representante cuenta con su rol
+                con total claridad.
               </p>
+
+              <p className="text-lg font-medium text-zinc-500 dark:text-zinc-400">
+                Eliminamos el desorden de las hojas calcula y actas manueles
+                para las instituciones se encargen de los importante:{" "}
+                <span className="font-bold text-zinc-700">la educacion</span>
+              </p>
+
+              <div>
+                <Label className="text-zinc-500" icon={faCheck}>
+                  {"100% digital"}
+                </Label>
+                <Label className="text-zinc-500" icon={faCheck}>
+                  {"Diseñada para liceos Venezolanos"}
+                </Label>
+                <Label className="text-zinc-500" icon={faCheck}>
+                  {"Tranquilidad total"}
+                </Label>
+              </div>
             </div>
-
-            <article className="space-y-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400 md:text-lg">
-              <p>
-                Durante años, gestionar un liceo se ha reducido a hojas de Excel
-                y montañas de impresiones archivadas. Los sistemas actuales
-                tienen más de 20 años o son demasiado costosos, obligando a las
-                administraciones a hacer de tripas corazón.
-              </p>
-
-              <p>
-                Soluciones hay muchas, pero pocas son confiables, eficaces y
-                resuelven el verdadero problema dentro de la institución.
-              </p>
-
-              <p className="font-bold italic text-orange-600 dark:text-amber-300">
-                ¿Sabes cuál es?
-              </p>
-
-              <p>
-                Gestionar correctamente las calificaciones sin perder datos en
-                el proceso, permitir que el estudiante acceda en tiempo real a
-                sus notas y{" "}
-                <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
-                  prescindir del papel
-                </strong>
-                .
-              </p>
-            </article>
           </div>
 
           {/* Columna Derecha: Tarjetas de Valores */}
-          <div className="space-y-4 lg:col-span-6">
-            {valores.map((val) => (
-              <div
-                key={val.titulo}
-                className="group flex gap-4 rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900/50"
-              >
+          <div className="lg:col-span-6">
+            <div className="space-y-4  bg-white p-5 rounded-t-2xl border border-zinc-200 shadow">
+              {valores.map((val) => (
                 <div
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border bg-zinc-50 transition-colors dark:bg-zinc-900 ${val.colorClass}`}
+                  key={val.titulo}
+                  className="group flex gap-4 rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900/50"
                 >
-                  <Icon icon={val.icono} />
-                </div>
-                <div>
-                  <h4
-                    className={`mb-1 text-lg font-bold ${val.colorClass.split(" ")[0]}`}
+                  <div
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border bg-zinc-50 transition-colors dark:bg-zinc-900 ${val.colorClass}`}
                   >
-                    {val.titulo}
-                  </h4>
-                  <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    {val.desc}
-                  </p>
+                    <Icon icon={val.icono} />
+                  </div>
+                  <div>
+                    <h4
+                      className={`mb-1 text-lg font-bold ${val.colorClass.split(" ")[0]}`}
+                    >
+                      {val.titulo}
+                    </h4>
+                    <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      {val.desc}
+                    </p>
+                  </div>
                 </div>
+              ))}
+            </div>
+            <div className="bg-tertiary w-full p-5 rounded-b-2xl grid grid-cols-2">
+              <div>
+                <Image
+                  src="/logo-negativoSF.png"
+                  width={10}
+                  height={10}
+                  alt="neosig"
+                  quality={100}
+                  unoptimized
+                  className="object-cover w-50 h-25"
+                />
               </div>
-            ))}
+              <figure className="text-right">
+                <blockquote>
+                  <p className="text-zinc-200">
+                    {" "}
+                    &quot;La nueva cultura es digital y la educacion tiene que
+                    ser la primera en ignovarla todo los días, ya que ella tiene
+                    al talento&quot;.
+                  </p>
+                </blockquote>
+                <figcaption className="text-zinc-400">
+                  — Bryant Facenda, CEO
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </div>
