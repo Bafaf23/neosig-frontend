@@ -88,12 +88,12 @@ export default function UsuariosPage() {
         />
       </Modal>
       <h2 className="text-3xl dark:text-zinc-200 font-extrabold">
-        Gestion de Usuarios
+        Gestión de usuarios
       </h2>
       <Banner
         icon={faInfo}
-        title="Usuarios Nuevos"
-        message="Al crear un nuevo usuario sus credenciales de inicio de session se enviaran por correo electrónico de forma automática."
+        title="Usuarios nuevos"
+        message="Al crear un usuario, sus credenciales de inicio de sesión se enviarán por correo electrónico de forma automática."
       />
 
       <div className="w-full flex flex-col md:flex-row items-center justify-between gap-4">
@@ -101,7 +101,7 @@ export default function UsuariosPage() {
           setSearch={setSearch}
           search={search}
           onSearch={handleSearch}
-          placeholder="Cedula"
+          placeholder="Cédula"
         />
 
         <div className="flex gap-2">
@@ -117,7 +117,7 @@ export default function UsuariosPage() {
             icon={faPlus}
             classNameBtn="bg-[#ED781F] hover:bg-orange-500 active:scale-95 transition-all p-3 rounded-xl text-slate-50 w-full md:w-auto"
           >
-            Crear Usuario
+            Crear usuario
           </Button>
         </div>
       </div>
@@ -126,7 +126,7 @@ export default function UsuariosPage() {
         loading={loading}
         titelTable={[
           { name: "Id", icon: faUserTag },
-          { name: "Cedula", icon: faIdCard },
+          { name: "Cédula", icon: faIdCard },
           { name: "Nombre y Apellido", icon: faUser },
           { name: "Escuela", icon: faBuilding },
           { name: "Acciones", icon: faEllipsis },

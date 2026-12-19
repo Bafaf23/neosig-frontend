@@ -2,8 +2,8 @@ import axios from "axios";
 
 /**
  * Obtiene los lapsos de la base de datos.
- * @param {string} SIG - Codigo unico del colgio
- * @param {number} id_peirod - Id del periodo actual
+ * @param {string} SIG - Código único del colegio.
+ * @param {number} id_peirod - ID del período actual.
  * @returns {Promise<Array>} - Array de lapsos.
  */
 export const getLapses = async () => {

@@ -3,12 +3,12 @@ import Input from "../atom/Input";
 import { faInfoCircle } from "@fortawesome/free-solid-svg-icons";
 
 /**
- * Page de fromulario de inscripcion de estudiantes.
- * Furmulario de datos del los padres del estudiante.
+ * Página del formulario de inscripción de estudiantes.
+ * Formulario de datos de los padres del estudiante.
  *
  * @componet
  * @param {object} props
- * @param {object} props.datos - Objeto de datos para la inscripcion de estudiante.
+ * @param {object} props.datos - Objeto de datos para la inscripción del estudiante.
  * @param {Event} props.manejarCambio - Guarda los datos recopilados desde los formularios.
  * @returns {JSX.Element}
  */
@@ -45,7 +45,7 @@ const ParentsFields = ({ datos, manejarCambio }) => {
 
           <Input
             name="motherName"
-            placeholder="Carlar Salazar"
+            placeholder="Carla Salazar"
             label="Nombre"
             value={datos.motherName}
             onChange={manejarCambio}
@@ -55,7 +55,7 @@ const ParentsFields = ({ datos, manejarCambio }) => {
             <Input
               name="motherPhone"
               placeholder="0424XXXXX"
-              label="Numero de telefono"
+              label="Número de teléfono"
               value={datos.motherPhone}
               onChange={manejarCambio}
             />
@@ -78,7 +78,7 @@ const ParentsFields = ({ datos, manejarCambio }) => {
           />
           <Input
             name="fatherName"
-            placeholder="Juan Ramirez"
+            placeholder="Juan Ramírez"
             label="Nombres"
             value={datos.fatherName}
             onChange={manejarCambio}
@@ -88,7 +88,7 @@ const ParentsFields = ({ datos, manejarCambio }) => {
             <Input
               name="fatherPhone"
               placeholder="0424XXXXX"
-              label="Numero de telefono"
+              label="Número de teléfono"
               value={datos.fatherPhone}
               onChange={manejarCambio}
             />

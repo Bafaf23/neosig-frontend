@@ -27,7 +27,7 @@ const SLIDES = [
     tag: ["MPPE", "En segundos", "CDCEE"],
     title: "Carga de Calificaciones",
     description:
-      "Tu equipo docente también tiene un rol y responsabilidades administrativas. Deja que los docentes carguen calificaciones y luego audita cada una de ellas en los periodos activos.",
+      "Tu equipo docente también tiene un rol y responsabilidades administrativas. Deja que los docentes carguen calificaciones y luego audita cada una de ellas en los períodos activos.",
     src: "/fondo.jpeg",
   },
   {

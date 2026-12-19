@@ -5,13 +5,13 @@ import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";
 
 /**
- * Input adaptado para prosesar pass del usurio haciendo la comparacion de iguales
- * para indicarle al usuario si escribio la pas incoretamente
+ * Campo de contraseña que permite comprobar si las contraseñas coinciden
+ * y avisar al usuario si escribió una contraseña incorrecta.
  *
  * @componet
  * @param {Object} props
- * @param {string} props.label - Titulo del input (ej: Ingresa tu contrasena)
- * @param {string} props.placeholder - text de ayudo para el usuria (ej: *******)
+ * @param {string} props.label - Título del campo (por ejemplo: Ingresa tu contraseña).
+ * @param {string} props.placeholder - Texto de ayuda para el usuario (por ejemplo: *******).
  * @param {string} props.name
  * @param {event} props.onChange
  * @param {string} props.value

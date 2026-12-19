@@ -1,7 +1,7 @@
 import axios from "axios";
 /**
  * Elimina una institución del sistema
- * @param {string} SIG - Codigo SIG unco para cada institución
+ * @param {string} SIG - Código SIG único para cada institución.
  * @returns {Promise<{ ok: boolean, status?: number }>} - Resultado de la eliminación
  */
 

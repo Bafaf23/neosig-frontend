@@ -1,7 +1,7 @@
 import Link from "next/link";
 /**
  * Componente de checkbox para aceptar los términos y condiciones de uso del sistema.
- * @param {Function} onChange - Funcion para manejar el cambio de estado del checkbox.
+ * @param {Function} onChange - Función para manejar el cambio de estado de la casilla.
  * @param {boolean} accepted - Estado del checkbox.
  * @returns {JSX.Element}
  */

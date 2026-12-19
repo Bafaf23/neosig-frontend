@@ -12,8 +12,8 @@ import { useEffect, useState } from "react";
 import Icon from "../atom/Icon";
 
 /**
- * Tarjetas de informacion del profesor para el profesor.
- * Esta tarjetas mustras data relavante para el profesor, como cantidad de secciones, total de estudiantes,etc
+ * Tarjetas con información para el profesor.
+ * Muestran datos relevantes, como la cantidad de secciones y el total de estudiantes.
  *
  * @componet
  * @param {string} teachersId
@@ -33,7 +33,7 @@ export default function SummaryCards({ teachersId }) {
             No hay información que mostrar
           </h3>
           <p className="text-sm text-slate-400">
-            Parece que aún no se han creado información en este año escolar.
+            Aún no hay información disponible para este año escolar.
           </p>
         </div>
       </div>

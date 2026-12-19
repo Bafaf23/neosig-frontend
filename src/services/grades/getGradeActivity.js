@@ -1,7 +1,7 @@
 import axios from "axios";
 
 /**
- * Obtiene las notas de un estudiante segun la carga a cademica
+ * Obtiene las notas de un estudiante según la carga académica.
  * @param {number} idLoadAcademic - ID de la carga académica
  * @returns {Promise<Array|{error: string}>}
  */

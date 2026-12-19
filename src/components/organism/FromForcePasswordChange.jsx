@@ -112,7 +112,7 @@ export default function FromForcePasswordChange() {
         <form className="space-y-6" onSubmit={handleSubmit}>
           <div className="grid grid-cols-1 gap-4">
             <InputPass
-              label="Nueva Contraseña"
+              label="Nueva contraseña"
               name="newPassword"
               onChange={handleChange}
               value={formData.newPassword}
@@ -120,7 +120,7 @@ export default function FromForcePasswordChange() {
               className="bg-zinc-100"
             />
             <InputPass
-              label="Confirmar Contraseña"
+              label="Confirmar contraseña"
               name="confirmNewPassword"
               value={formData.confirmNewPassword}
               onChange={handleChange}
@@ -166,7 +166,7 @@ export default function FromForcePasswordChange() {
             type="submit"
             classNameBtn="w-full bg-orange-600 hover:bg-orange-700 text-white py-4 rounded-2xl font-bold shadow-lg shadow-orange-200 dark:shadow-orange-500/30 transition-all flex justify-center items-center gap-2"
           >
-            Cambiar Contraseña
+            Cambiar contraseña
           </Button>
         </form>
       </div>

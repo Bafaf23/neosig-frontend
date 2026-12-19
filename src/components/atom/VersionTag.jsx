@@ -1,5 +1,5 @@
 /**
- * Visualizador de versiones del sistema, la version la recibe del package.json
+ * Visualizador de versiones del sistema; recibe la versión desde package.json.
  *
  * @returns {JSX.Element}
  */

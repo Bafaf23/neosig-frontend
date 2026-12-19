@@ -44,7 +44,7 @@ export default function FormSubject({ onSuccess }) {
         <Input
           label="Nombre de la Asignatura"
           name="name"
-          placeholder="Matemáticas, fisica, quimica..."
+          placeholder="Matemáticas, física, química..."
           value={formData.name}
           onChange={(e) => handleUpdate("name", e.target.value)}
           required

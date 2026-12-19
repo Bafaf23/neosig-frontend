@@ -45,34 +45,34 @@ export default function About() {
                   Sobre el Proyecto
                 </Label>
                 <h3 className="text-3xl font-black tracking-tight text-tertiary md:text-4xl mt-3">
-                  Nacimos para hacer la vida escolar más facil y gestionarla de
-                  forma rapida y precisa.
+                  Nacimos para hacer la vida escolar más fácil y gestionarla de
+                  forma rápida y precisa.
                 </h3>
               </div>
               <p className="text-lg font-medium text-zinc-500 dark:text-zinc-400">
-                NeoSig surge como la solocion definitiva a la carga
-                administrativa y academica de los liceos{" "}
+                NeoSig surge como la solución definitiva a la gestión
+                administrativa y académica de los liceos{" "}
                 <span className="font-bold text-zinc-700 dark:text-zinc-200">
-                  Venezolano.
+                  venezolanos.
                 </span>{" "}
-                Unificamos el flujo de trabajo fragmentados en una sola
-                plataforma intuitiva, agil y transparente, donde cada directivo,
-                docente, estudiante, profesor y representante cuenta con su rol
-                con total claridad.
+                Unificamos los flujos de trabajo fragmentados en una sola
+                plataforma intuitiva, ágil y transparente, donde cada directivo,
+                docente, estudiante y representante cuenta con un rol claro.
               </p>
 
               <p className="text-lg font-medium text-zinc-500 dark:text-zinc-400">
-                Eliminamos el desorden de las hojas calcula y actas manueles
-                para las instituciones se encargen de los importante:{" "}
-                <span className="font-bold text-zinc-700">la educacion</span>
+                Eliminamos el desorden de las hojas de cálculo y las actas
+                manuales para que las instituciones se encarguen de lo más
+                importante:{" "}
+                <span className="font-bold text-zinc-700">la educación</span>
               </p>
 
               <div>
                 <Label className="text-zinc-500" icon={faCheck}>
-                  {"100% digital"}
+                  {"100 % digital"}
                 </Label>
                 <Label className="text-zinc-500" icon={faCheck}>
-                  {"Diseñada para liceos Venezolanos"}
+                  {"Diseñada para liceos venezolanos"}
                 </Label>
                 <Label className="text-zinc-500" icon={faCheck}>
                   {"Tranquilidad total"}
@@ -122,10 +122,9 @@ export default function About() {
               <figure className="text-right">
                 <blockquote>
                   <p className="text-zinc-200">
-                    {" "}
-                    &quot;La nueva cultura es digital y la educacion tiene que
-                    ser la primera en ignovarla todo los días, ya que ella tiene
-                    al talento&quot;.
+                    &quot;La nueva cultura es digital y la educación tiene que
+                    ser la primera en innovar todos los días, porque en ella se
+                    forma el talento&quot;.
                   </p>
                 </blockquote>
                 <figcaption className="text-zinc-400">

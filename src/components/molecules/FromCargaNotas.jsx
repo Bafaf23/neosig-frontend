@@ -84,7 +84,7 @@ export default function FormCargaNotas({
       {/* 1. Selector de Actividad / Evaluación */}
       <div>
         <label className="mb-1 block text-sm font-bold text-slate-700">
-          1. Selecciona la Evaluación a Calificar
+          1. Selecciona la evaluación que deseas calificar
         </label>
         <div className="relative">
           <select
@@ -121,7 +121,7 @@ export default function FormCargaNotas({
         {!EstudianteSeleccionado ? (
           <div className="relative">
             <label className="mb-1 block text-sm font-bold text-slate-700">
-              2. Buscar Estudiante (Nombre o Cédula)
+              2. Buscar estudiante (nombre o cédula)
             </label>
             <div className="relative">
               <Icon
@@ -158,7 +158,7 @@ export default function FormCargaNotas({
                   ))
                 ) : (
                   <div className="p-3 text-center text-sm text-slate-400">
-                    No hay coincidencia de Estudiantes
+                    No hay estudiantes coincidentes
                   </div>
                 )}
               </div>

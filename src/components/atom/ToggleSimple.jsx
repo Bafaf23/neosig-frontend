@@ -3,7 +3,7 @@
  *
  * @componet
  * @param {object} props
- * @param {string} props.label - Titulo del taggle
+ * @param {string} props.label - Título del control.
  * @param {string} props.value
  * @param {Event} props.onChange
  * @param {string} props.name

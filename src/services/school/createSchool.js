@@ -1,8 +1,8 @@
 import axios from "axios";
 
 /**
- * Funcion para crear una nueva institucion
- * @param {Object} school - Datos de la institucion
+ * Función para crear una nueva institución.
+ * @param {Object} school - Datos de la institución.
  * @returns {Object} - Datos de la respuesta del servidor
  */
 export async function createSchool(school) {
@@ -20,12 +20,12 @@ export async function createSchool(school) {
     const schools = response.data;
 
     if (schools.error) {
-      console.error("Error al crear la institucion:", data.error);
+      console.error("Error al crear la institución:", data.error);
       return { error: school.error };
     }
     return schools;
   } catch (error) {
-    console.error("Error al crear la institucion:", error);
-    return { error: "Error al crear la institucion: " + error.message };
+    console.error("Error al crear la institución:", error);
+    return { error: "Error al crear la institución: " + error.message };
   }
 }

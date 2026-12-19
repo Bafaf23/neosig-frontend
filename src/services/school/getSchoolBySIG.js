@@ -2,7 +2,7 @@ import axios from "axios";
 
 /**
  * Obtiene las instituciones del sistema desde el backend Flask.
- * @param {string} SIG Codigo SIG del Colegio
+ * @param {string} SIG - Código SIG del colegio.
  * @returns {Promise<Object>}
  */
 export async function getSchoolBySIG(SIG) {

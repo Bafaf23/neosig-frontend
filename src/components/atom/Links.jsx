@@ -2,15 +2,15 @@ import Icon from "./Icon";
 import Link from "next/link";
 
 /**
- * Link con soporte al componente Icon, estilabe para mayor comodiddd
+ * Enlace con soporte para el componente Icon, estilizado para mayor comodidad.
  *
  * @component
  * @param {object} props
- * @param {string} props.direction - Enlace de direccion interno o esterno
+ * @param {string} props.direction - Dirección del enlace, interna o externa.
  * @param {string} props.icon - Componente Icon
- * @param {string} props.className - Class prrsonalisabes de tailwind
- * @param {string} props.label - titulo del link
- * @param {string} props.classNameIcon - Class para personalizar el Icon
+ * @param {string} props.className - Clases de Tailwind para personalizar el enlace.
+ * @param {string} props.label - Texto del enlace.
+ * @param {string} props.classNameIcon - Clases para personalizar el icono.
  * @returns {JSX.Element}
  */
 

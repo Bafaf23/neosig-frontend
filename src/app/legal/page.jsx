@@ -4,7 +4,7 @@ import { faInfo } from "@fortawesome/free-solid-svg-icons";
 const systemName = process.env.NEXT_PUBLIC_SISTEM || "SIGACE";
 
 export const metadata = {
-  titel: `${systemName} - Términos y Condiciones`,
+  title: `${systemName} - Términos y condiciones`,
   description: `Términos y Condiciones de uso del sistema ${systemName}`,
 };
 
@@ -81,7 +81,7 @@ export default function LegalPage() {
             <span className="font-bold">Responsabilidad Operativa:</span> La
             Institución designará formalmente a sus administradores para el
             manejo de roles (directivos, docentes y personal de control de
-            estudio y estudiantes.).
+            estudio y estudiantes).
           </li>
           <li>
             <span className="font-bold">Custodia de Credenciales:</span> La

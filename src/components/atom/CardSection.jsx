@@ -110,7 +110,7 @@ export default function CardSection({
       <Modal
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
-        title="Inscribir Estudiante"
+        title="Inscribir estudiante"
       >
         <FormAssignStudent
           students={safeAvailable}
@@ -281,7 +281,7 @@ export default function CardSection({
                 onClick={() => setIsOpen(true)}
                 classNameBtn="w-full flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 py-1.5 text-xs font-semibold text-emerald-700 transition-all hover:bg-emerald-100 hover:border-emerald-300 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-400"
               >
-                <Icon icon={faUserPlus} /> Inscribir Estudiante
+                <Icon icon={faUserPlus} /> Inscribir estudiante
               </Button>
             )}
 

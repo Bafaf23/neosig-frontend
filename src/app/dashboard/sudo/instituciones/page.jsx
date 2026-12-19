@@ -160,7 +160,7 @@ export default function InstitucionesPage() {
         loading={loading}
         titelTable={[
           { name: "SIG", icon: faCode },
-          { name: "Institucion", icon: faInstitution },
+          { name: "Institución", icon: faInstitution },
           { name: "Tipo", icon: faTag },
           { name: "Subdominio", icon: faNetworkWired },
           { name: "Estatus", icon: faCheckCircle },
@@ -306,7 +306,7 @@ export default function InstitucionesPage() {
         maxWidth="max-w-8xl"
         isOpen={isOpenEdit}
         onClose={() => setIsOpenEdit(false)}
-        title={`Edita la informacion de ${editingInstitution?.name}`}
+        title={`Edita la información de ${editingInstitution?.name}`}
       >
         <FormInstitucion
           isEdit={true}

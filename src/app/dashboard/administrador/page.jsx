@@ -100,9 +100,9 @@ export default function AdminPage() {
 
         <div className="col-span-2 md:col-span-4">
           <Banner
-            title="La segurida es lo primero"
+            title="La seguridad es lo primero"
             icon={faCircleInfo}
-            message="Garantisemos la seguridad no compartas tus credenciales con nadien."
+            message="Garanticemos la seguridad: no compartas tus credenciales con nadie."
           />
         </div>
       </section>
@@ -139,7 +139,7 @@ export default function AdminPage() {
         </div>
         <div>
           <h2 className="text-3xl dark:text-zinc-200 font-extrabold mb-4">
-            Estudiantes aplazados y aprbados, reprobados
+            Estudiantes aplazados, aprobados y reprobados
           </h2>
 
           <BarChart

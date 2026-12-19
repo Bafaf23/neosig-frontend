@@ -31,10 +31,10 @@ export default function RecordPega() {
           <Icon icon={faCircleInfo} className="text-xl text-indigo-700" />
           <div>
             <h5 className="font-bold text-indigo-800 uppercase text-sm">
-              Nota de Interes
+              Nota de interés
             </h5>
             <p className="text-indigo-700 font-medium text-sm">
-              En este seccion podres ver <span className="font-bold">todo</span>{" "}
+              En esta sección podrás ver <span className="font-bold">todo</span>{" "}
               tu historial de calificaciones.
             </p>
           </div>

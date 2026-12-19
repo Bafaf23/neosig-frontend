@@ -6,7 +6,7 @@ import { faChevronRight } from "@fortawesome/free-solid-svg-icons/faChevronRight
  *
  * @param {object} param0
  * @param {object} param0.pagination - objeto de la paginacion de la API
- * @param {Function} param0.onPageChange - funcion para cambiar las paginas
+ * @param {Function} param0.onPageChange - Función para cambiar de página.
  */
 export default function Pagination({ pagination, onPageChange, loading }) {
   return (

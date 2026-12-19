@@ -89,7 +89,7 @@ export default function Plans() {
               className={`relative p-6 flex flex-col justify-between rounded-3xl border border-zinc-200 dark:bg-zinc-900 bg-white transition-all hover:-translate-y-1 overflow-hidden shadow`}
             >
               <div className="space-y-4">
-                {/* titulo icono */}
+                {/* Título e icono */}
                 <div className="flex items-start gap-4 ">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-100 dark:bg-zinc-700 text-slate-700 dark:text-zinc-200">
                     <Icon icon={f.icon} className="text-xl" />
@@ -102,7 +102,7 @@ export default function Plans() {
                     </div>
                   </div>
                 </div>
-                {/* descripcion */}
+                {/* Descripción */}
                 <div>
                   <p className="text-lg font-bold text-slate-800 dark:text-zinc-100">
                     {f.subTitel}

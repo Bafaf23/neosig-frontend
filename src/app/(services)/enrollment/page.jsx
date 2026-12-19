@@ -2,9 +2,9 @@ import FormInscrip from "@/components/organism/FromInscripOnline";
 import { headers } from "next/headers";
 
 export const metadata = {
-  titel: "ScholPack - pre-inscripción",
+  title: "ScholPack - preinscripción",
   description:
-    "Relaizá tu pre-inscripción en ScholPack y asegura tu lugar en nuestra institución educativa. Completa el formulario de inscripción y da el primer paso hacia un futuro académico exitoso.",
+    "Realiza tu preinscripción en ScholPack y asegura tu lugar en nuestra institución educativa. Completa el formulario de inscripción y da el primer paso hacia un futuro académico exitoso.",
 };
 
 async function enrollmentOpen(subdomain) {

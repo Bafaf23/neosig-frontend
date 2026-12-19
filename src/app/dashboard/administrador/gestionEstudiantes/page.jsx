@@ -98,13 +98,13 @@ export default function GestionEstudiantesPage() {
   return (
     <div className="animate-in fade-in zoom-in-95 duration-500 ease-out space-y-3">
       <h2 className="text-3xl dark:text-zinc-200 font-extrabold">
-        Gestion de Estudiantes
+        Gestión de estudiantes
       </h2>
 
       {/* Modales */}
       <Modal
         maxWidth="max-w-3xl"
-        title="Crear Estudiante"
+        title="Crear estudiante"
         isOpen={isOpent}
         onClose={() => setIsOpent(false)}
       >
@@ -119,7 +119,7 @@ export default function GestionEstudiantesPage() {
 
       <ConfirmActionModal
         isOpen={isOpentC}
-        titel={"Desarrollando solucion"}
+        titel={"Solución en desarrollo"}
         message={"Este reporte se encuentra en desarrollo por el momento."}
         variant="info"
         confirmLabel="Cerrar"
@@ -138,7 +138,7 @@ export default function GestionEstudiantesPage() {
         <div className="mb-4 flex flex-col items-stretch justify-between gap-4 rounded-2xl backdrop-blur-md sm:flex-row sm:items-center dark:border-zinc-700/50">
           <div className="w-full sm:max-w-md">
             <Search
-              placeholder="Numero de matrícula"
+              placeholder="Número de matrícula"
               search={search}
               setSearch={setSearch}
               onSearch={handleSearch}
@@ -260,7 +260,7 @@ export default function GestionEstudiantesPage() {
                     <Button
                       icon={faFileCircleCheck}
                       onClick={() => setIsOpentC(true)}
-                      titel="Constacia de Estudio"
+                      titel="Constancia de estudio"
                       classNameBtn=" bg-orange-500 text-white hover:bg-orange-600"
                     />
                   </div>
@@ -288,7 +288,7 @@ export default function GestionEstudiantesPage() {
                       target="_blank"
                     >
                       <Button
-                        titel="Descargar Planilla de inscripcion"
+                        titel="Descargar planilla de inscripción"
                         classNameBtn="text-cyan-600 hover:bg-cyan-500/10 border border-cyan-500/10"
                         icon={faClipboardList}
                       ></Button>

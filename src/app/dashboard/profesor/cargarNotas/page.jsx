@@ -227,7 +227,7 @@ export default function CargarNotas() {
       <Banner
         title="Carga las calificaciones"
         icon={faUpDown}
-        message="Solo puedes cargar las calificaciones de los estudiantes de tu secciona signada. Si te equivocaste al cargar una calificación ponte en contacto con el departamento de control de estudio."
+        message="Solo puedes cargar las calificaciones de los estudiantes de las secciones que tienes asignadas. Si te equivocaste al cargar una calificación, ponte en contacto con el departamento de control de estudios."
       />
       <div className="flex flex-col justify-between md:flex-row md:items-center lg:flex-row gap-4 w-full">
         {subjects.length > 0 && (

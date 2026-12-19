@@ -71,11 +71,11 @@ export default function DashboardStudentPage() {
 
         <div className="col-span-2">
           <InfoCard
-            label="Periodo Escolar"
+            label="Período escolar"
             value={user?.user?.period ?? "No asignado"}
             icon={faCalendarCheck}
             colorClass="bg-cyan-500/50 text-cyan-600"
-            description="Este es el periodo escolar en el que estás actualmente. (Un periodo es un año)"
+            description="Este es el período escolar en el que estás actualmente (un período equivale a un año)."
           />
         </div>
       </section>

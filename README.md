@@ -14,8 +14,8 @@
 - **Gestión de Usuarios y Accesos:** 👥 Vistas y paneles adaptados según el rol (Administradores, Docentes, Estudiantes y Representantes).
 <!-- - **Reportes Académicos:** 📄 Generación e impresión de boletas, constancias y listados en PDF de forma nativa desde el cliente. -->
 - **Sincronización en Tiempo Real:** 🔗 Consumo eficiente de datos académicos (grados, secciones, carga docente) mediante la API del backend.
-- **Planes Evaluativos:** 📊 Carga el plan evaluativo de la carga academica asiganda al docente.
-- **Configuracion de Peridos academicos:** 🗃️ Configura el inicio del nuevo ciclo escolar y momentos academicos desde una interfas limpia y amigable.
+- **Planes Evaluativos:** 📊 Carga el plan evaluativo de la carga académica asignada al docente.
+- **Configuración de períodos académicos:** 🗃️ Configura el inicio del nuevo ciclo escolar y sus momentos académicos desde una interfaz limpia y amigable.
 
 ---
 
@@ -41,9 +41,9 @@
 
 ## Flujos 🚦
 
-Acontinuacion se muestran algunos flujos de los procesos principale.
+A continuación se muestran algunos flujos de los procesos principales.
 
-### Consulta de Calificaciones sin loguearse
+### Consulta de calificaciones sin iniciar sesión
 
 ```mermaid
 graph TD

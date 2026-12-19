@@ -90,7 +90,7 @@ export default function RecordAcademico({ periodStudent, idStudent }) {
                   value={index}
                   className="bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200"
                 >
-                  Periodo academico - {rec?.period?.name}
+                  Período académico - {rec?.period?.name}
                 </option>
               ))}
             </select>

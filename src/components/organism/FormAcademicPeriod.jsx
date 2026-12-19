@@ -26,7 +26,7 @@ export default function FormAcademicPeriod({
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
         <Input
-          label="Nombre del periodo Académico"
+          label="Nombre del período académico"
           type="text"
           name="namePeriod"
           placeholder="2026-2027"

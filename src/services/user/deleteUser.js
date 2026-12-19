@@ -1,7 +1,7 @@
 import axios from "axios";
 
 /**
- * Funcion para eliminar un usuario del sistema
+ * Función para eliminar un usuario del sistema.
  * @param {string} userId - ID del usuario a eliminar
  * @returns {Promise<object>} - Respuesta del servidor
  */

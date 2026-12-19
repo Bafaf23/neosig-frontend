@@ -1,8 +1,8 @@
 import axios from "axios";
 
 /**
- * Obtiene las actividades con las notas de cada materia del estudiante en la sección inscrito.
- * @param {number} id_student - ID del estudiante
+ * Obtiene las actividades y notas de cada materia del estudiante en la sección en la que está inscrito.
+ * @param {number} id_student - ID del estudiante.
  */
 
 export async function getGrade(id_student) {

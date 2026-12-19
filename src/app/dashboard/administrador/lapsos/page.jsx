@@ -64,7 +64,7 @@ export default function LapsoPage() {
 
       setPeriod(activePeriod);
     } catch (error) {
-      toast.error("Error al cargar el periodo activo");
+      toast.error("Error al cargar el período activo");
       console.error(error);
     }
   }, []);
@@ -90,7 +90,7 @@ export default function LapsoPage() {
   return (
     <div className="space-y-3">
       <h2 className="text-3xl dark:text-zinc-200 font-extrabold">
-        Momentos academicos
+        Momentos académicos
       </h2>
       {/* Panel Superior Informativo y Controles Operativos */}
       <section className="-z-20">
@@ -99,7 +99,7 @@ export default function LapsoPage() {
             <div className="flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-cyan-400 bg-cyan-500/10 border border-indigo-500/20 rounded-xl p-2 px-3 shadow-sm">
               <Calendar className="w-3.5 h-3.5 text-cyan-500" />
               <span className="text-lg">
-                {period?.name || "Sin Periodo Activo"}
+                {period?.name || "Sin período activo"}
               </span>
             </div>
           </div>
@@ -112,7 +112,7 @@ export default function LapsoPage() {
                 classNameBtn="bg-rose-600 hover:bg-rose-700 text-slate-50"
                 onClick={() => setIsModalEndPeriodOpen(true)}
               >
-                Finalizar periodo
+                Finalizar período
               </Button>
             ) : (
               <Button
@@ -120,7 +120,7 @@ export default function LapsoPage() {
                 classNameBtn="bg-indigo-600 hover:bg-indigo-700 text-white"
                 onClick={() => setIsModalOpen(true)}
               >
-                Iniciar periodo
+                Iniciar período
               </Button>
             )}
 
@@ -131,7 +131,7 @@ export default function LapsoPage() {
                 classNameBtn="bg-indigo-600 hover:bg-indigo-700 text-white"
                 onClick={() => setIsModalCreateLapseOpen(true)}
               >
-                Crear Momento
+                Crear momento
               </Button>
             )}
 
@@ -141,7 +141,7 @@ export default function LapsoPage() {
                 classNameBtn={`text-white ${period?.school?.is_enrollment_open ? "bg-rose-600 hover:bg-rose-700" : "bg-green-600 hover:bg-green-700"}`}
                 onClick={async () => await enrollmentState()}
               >
-                {`${period?.school?.is_enrollment_open ? "Cerrar Inscripciones" : "Abrir Inscripciones"}`}
+                {`${period?.school?.is_enrollment_open ? "Cerrar inscripciones" : "Abrir inscripciones"}`}
               </Button>
             )}
           </div>
@@ -150,7 +150,7 @@ export default function LapsoPage() {
 
       {/* Formulario Modal: Registro de Nuevo Lapso */}
       <Modal
-        title="Crear Nuevo Momento"
+        title="Crear nuevo momento"
         isOpen={isModalCreateLapseOpen}
         onClose={() => setIsModalCreateLapseOpen(false)}
       >
@@ -168,8 +168,8 @@ export default function LapsoPage() {
       <ConfirmAtionModal
         isOpen={isModalCreateLapseOpenConfir}
         onCancel={() => setIsModalCreateLapseOpenConfir(false)}
-        title="Confirmar Registro de Momento"
-        message={`¿Estás seguro de querer aperturar el momento "${formDataLapse.nameLapse}"? Este cambio habilitará la planificación docente.`}
+        title="Confirmar registro del momento"
+        message={`¿Estás seguro de que quieres abrir el momento "${formDataLapse.nameLapse}"? Este cambio habilitará la planificación docente.`}
         onConfirm={async () => {
           try {
             await createLapse(formDataLapse);
@@ -190,7 +190,7 @@ export default function LapsoPage() {
       {/* Formulario Modal: Configuración inicial de Año Escolar */}
       <Modal
         isOpen={isModalOpen}
-        title="Iniciar un Periodo Académico"
+        title="Iniciar un período académico"
         onClose={() => setIsModalOpen(false)}
       >
         <FormAcademicPeriod
@@ -207,12 +207,12 @@ export default function LapsoPage() {
       <ConfirmAtionModal
         isOpen={isModalConfirmPeriodOpen}
         onCancel={() => setIsModalConfirmPeriodOpen(false)}
-        titel="Iniciar período academico"
+        titel="Iniciar período académico"
         message="¿Estás seguro de querer iniciar este año escolar? El proceso creará la matriz base de matrícula y es irreversible."
         onConfirm={async () => {
           try {
             await createPeriod(formData);
-            toast.success("Periodo académico iniciado correctamente");
+            toast.success("Período académico iniciado correctamente");
             await fetchPeriod();
           } catch (err) {
             toast.error(
@@ -228,12 +228,12 @@ export default function LapsoPage() {
       <ConfirmAtionModal
         isOpen={isModalEndPeriodOpen}
         onCancel={() => setIsModalEndPeriodOpen(false)}
-        titel="Finalizar periodo activo"
+        titel="Finalizar período activo"
         message="¿Estás seguro de querer clausurar este año escolar? Este proceso consolidará las actas definitivas y no se podrán alterar notas."
         onConfirm={async () => {
           try {
             await endAcademicPeriod();
-            toast.success("Periodo escolar finalizado y bloqueado con éxito");
+            toast.success("Período escolar finalizado y bloqueado con éxito");
             await fetchPeriod();
             await fetchLapses();
           } catch (err) {
@@ -265,7 +265,7 @@ export default function LapsoPage() {
                   } catch (err) {
                     toast.error(
                       err.response?.data?.message ||
-                        "No se pudo aperturar el lapso",
+                        "No se pudo abrir el lapso",
                     );
                   } finally {
                     setIsLoading(false);
@@ -299,7 +299,7 @@ export default function LapsoPage() {
               className="text-3xl text-slate-400 dark:text-slate-500 mb-3"
             />
             <p className="text-sm font-semibold text-slate-600 dark:text-slate-400 max-w-sm leading-relaxed">
-              No hay lapsos configurados en este periodo. Si ya iniciaste el año
+              No hay lapsos configurados en este período. Si ya iniciaste el año
               escolar, genera los lapsos para dar apertura al registro de notas
               de los docentes.
             </p>

@@ -64,14 +64,14 @@ export default function Success({ data, school }) {
       </div>
 
       <h1 className="mb-2 text-3xl font-extrabold text-slate-800 dark:text-zinc-200">
-        ¡Registro Exitoso!
+        ¡Registro exitoso!
       </h1>
       <p className="mb-8 text-slate-500 dark:text-zinc-300">
         Tu inscripción ha sido procesada correctamente.
       </p>
 
       <p className="mb-3 text-slate-500 dark:text-zinc-300">
-        Numero de matricula:{" "}
+        Número de matrícula:{" "}
         <span className="font-bold text-cyan-500">
           {data?.tuition_number || "N/A"}
         </span>
@@ -86,7 +86,7 @@ export default function Success({ data, school }) {
           </span>
         </div>
         <div className="mb-2 flex justify-between text-sm">
-          <span className="text-slate-400 dark:text-zinc-200">Condicion:</span>
+          <span className="text-slate-400 dark:text-zinc-200">Condición:</span>
           <span className="font-bold text-orange-600 uppercase">
             {data?.condition || "N/A"}
           </span>

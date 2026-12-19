@@ -59,7 +59,7 @@ export const menuLink = {
     },
     /* {
       icon: faGraduationCap,
-      label: "Mi record Academico",
+      label: "Mi récord académico",
       href: "/dashboard/estudiante/record",
     }, */
   ],
@@ -81,7 +81,7 @@ export const menuLink = {
     },
     {
       icon: faClipboardList,
-      label: "Carga Academica",
+      label: "Carga académica",
       href: "/dashboard/administrador/cargaAcademica",
     },
     /* {
@@ -92,12 +92,12 @@ export const menuLink = {
 
     {
       icon: faUserPlus,
-      label: "Gestion de Personal",
+      label: "Gestión de personal",
       href: "/dashboard/administrador/gestionPersonal",
     },
     {
       icon: faUserGraduate,
-      label: "Gestion de Estudiantes",
+      label: "Gestión de estudiantes",
       href: "/dashboard/administrador/gestionEstudiantes",
     },
     {
@@ -129,7 +129,7 @@ export const menuLink = {
     },
     {
       icon: faStar,
-      label: "Sercivicios",
+      label: "Servicios",
       href: "/dashboard/sudo/servicios",
     },
   ],
@@ -151,7 +151,7 @@ export const menuLink = {
     },
     {
       icon: faUserGraduate,
-      label: "Gestion de Estudiantes",
+      label: "Gestión de estudiantes",
       href: "/dashboard/administrador/gestionEstudiantes",
     },
   ],
@@ -190,7 +190,7 @@ export default function NavbarSidebar() {
         ))}
       </nav>
 
-      {/* Cerrar sesion */}
+      {/* Cerrar sesión */}
 
       <div className="mt-auto border-t border-slate-300/30 pt-4 dark:border-zinc-800">
         <Button
@@ -198,7 +198,7 @@ export default function NavbarSidebar() {
           onClick={() => handleLogout()}
           classNameBtn={`flex items-center gap-3 w-full text-gray-600/70 p-2 hover:bg-red-500/50 hover:text-red-900 rounded-lg transition-all text-md dark:text-zinc-500 dark:hover:bg-red-600/20 dark:hover:text-red-500`}
         >
-          {"Cerrar Sesion"}
+          {"Cerrar sesión"}
         </Button>
       </div>
     </aside>

@@ -99,7 +99,7 @@ export default function FormSection({ onSuccess }) {
         <Selector
           options={years.map((year) => ({ value: year.id, label: year.name }))}
           name={"yearId"}
-          label={"Seleciona un Año"}
+          label={"Selecciona un año"}
           onChange={(e) => handleUpdate("yearId", e.target.value)}
           value={formData.yearId}
         />
@@ -138,7 +138,7 @@ export default function FormSection({ onSuccess }) {
               className="text-gray-500 dark:text-zinc-300 text-xl"
             />
             <p className="text-sm text-gray-500 dark:text-zinc-300">
-              Se recomienda que la capacidad máxima sea de 35 Estudiantes por
+              Se recomienda que la capacidad máxima sea de 35 estudiantes por
               sección.
             </p>
           </div>

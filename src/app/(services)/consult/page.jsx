@@ -123,14 +123,14 @@ export default function ConsultPage() {
           <Banner
             icon={faInfo}
             title="Consulta de Calificaciones"
-            message="Las calificaciones se mostraran en tiempo real, para consultar tus calificaciones de años anteriores diriugete a la institución educativa correspondiente."
+            message="Las calificaciones se mostrarán en tiempo real. Para consultar las de años anteriores, dirígete a la institución educativa correspondiente."
           />
           <div>
             <h1 className="text-2xl md:text-3xl font-extrabold uppercase text-orange-600 dark:text-orange-400">
               Consulta de Calificaciones
             </h1>
             <p className="text-sm md:text-md text-slate-700 dark:text-zinc-300 font-medium">
-              Consulta tus calificaciones facilmente y de manera rápida.
+              Consulta tus calificaciones fácilmente y de manera rápida.
             </p>
           </div>
 
@@ -146,10 +146,10 @@ export default function ConsultPage() {
         <>
           <div>
             <h1 className="text-2xl md:text-3xl font-extrabold uppercase text-orange-600 dark:text-orange-400">
-              Introduce el Codigo enviado
+              Introduce el código enviado
             </h1>
             <p className="text-sm md:text-md text-slate-700 dark:text-zinc-300 font-medium">
-              Enviamos un codigo para verificar tu identidad.
+              Enviamos un código para verificar tu identidad.
             </p>
           </div>
           <FormVerify

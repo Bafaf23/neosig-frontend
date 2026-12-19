@@ -155,7 +155,7 @@ export default function FormInscrip({ mode, student, onSuccess }) {
           <p className="text-sm text-cyan-800 font-medium leading-relaxed">
             <strong className="text-cyan-900 font-semibold">Nota:</strong> La
             condición y el estatus del estudiante se actualizarán de forma
-            automática al final del periodo académico.
+            automática al final del período académico.
           </p>
 
           <div className="mt-3 pt-3 border-t border-cyan-200/60 flex items-center gap-2">
@@ -176,7 +176,7 @@ export default function FormInscrip({ mode, student, onSuccess }) {
       {passed === 1 && (
         <>
           <h2 className="text-xl font-extrabold text-amber-500">
-            Datos del Estudiante
+            Datos del estudiante
           </h2>
           <PersonalDataFields
             datos={formData}
@@ -258,7 +258,7 @@ export default function FormInscrip({ mode, student, onSuccess }) {
           <Banner
             icon={faStopCircle}
             title="Reglamento, términos y condiciones"
-            message="Al presionar el botón de inscribir, acepta los términos y condiciones del sistema (ScholPack) y el reglamento interno de la institución educativa en la que desea inscribir al estudiante. Se recomienda leer el reglamento y los términos y condiciones antes de continuar."
+            message="Al presionar el botón de inscripción, aceptas los términos y condiciones del sistema (ScholPack) y el reglamento interno de la institución educativa. Te recomendamos leerlos antes de continuar."
           />
 
           <div className="grid grid-cols-2 gap-3 items-end">
