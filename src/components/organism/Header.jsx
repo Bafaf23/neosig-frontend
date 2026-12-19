@@ -25,7 +25,7 @@ const NAV_OPTIONS = [
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white shadow-sm backdrop-blur-xs dark:border-zinc-700 dark:bg-zinc-900/95">
+    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white shadow-sm backdrop-blur-xs dark:border-zinc-900 dark:bg-tertiary">
       <div className="flex items-center justify-between gap-4 px-4 py-2.5 md:px-15 ">
         {/* Logo */}
         <Link
@@ -39,7 +39,7 @@ export default function Header() {
         {/* Navegación Desktop */}
         <nav
           aria-label="Navegación principal"
-          className="hidden items-center gap-2 md:flex md:flex-1"
+          className="hidden items-center gap-1 md:flex md:flex-1"
         >
           {NAV_OPTIONS.map((option) => (
             <Link
@@ -53,10 +53,10 @@ export default function Header() {
           ))}
         </nav>
         {/* Acciones principales */}
-        <div className="flex shrink-0 items-center gap-4">
+        <div className="flex shrink-0 items-center gap-1">
           <Link
             href="/login"
-            className="px-3.5 py-2 font-semibold text-zinc-500  transition-all rounded- hover:text-zinc-700"
+            className="px-3.5 py-2 font-semibold text-zinc-500 dark:text-zinc-200 dark:hover:text-zinc-300  transition-all rounded- hover:text-zinc-700"
           >
             Iniciar sesión
           </Link>

@@ -44,7 +44,7 @@ export default async function AuthLayout({ children }) {
         <div className="relative z-10 flex w-full items-center justify-center">
           <section className="w-full flex-col max-w-xl md:rounded-3xl border border-slate-200 bg-white p-8 shadow-xl dark:border-zinc-700 dark:bg-zinc-800 dark:shadow-2xl md:p-16 flex items-center justify-center h-full md:h-fit">
             <Link href="/login">
-              <div className="flex items-center justify-center overflow-hidden mb-10">
+              <div className="flex items-center justify-center mb-10 dark:hidden">
                 <Image
                   src="/logo.png"
                   alt="Noesig - Gestión Académica & Administrativa"
@@ -53,8 +53,22 @@ export default async function AuthLayout({ children }) {
                   priority
                   className="w-32 sm:w-50 h-auto object-contain -my-10 sm:-my-12"
                 />
-                <div className="border-l border h-10 mr-4 rounded-full border-zinc-300 " />
+                <div className="border-l border h-12 mr-4 rounded-full border-zinc-300 " />
                 <div className="font-bold text-slate-800 dark:text-zinc-400 text-center text-lg md:text-2xl">
+                  {schoolName ? `${schoolName}` : "Administradores"}
+                </div>
+              </div>
+              <div className="dark:flex items-center justify-center mb-10 hidden">
+                <Image
+                  src="/logo-negativoSF.png"
+                  alt="Noesig - Gestión Académica & Administrativa"
+                  width={420}
+                  height={120}
+                  priority
+                  className="w-32 sm:w-50 h-auto object-contain -my-10 sm:-my-12"
+                />
+                <div className="border-l border h-10 mr-4 rounded-full border-zinc-300 dark:border-zinc-600" />
+                <div className="font-bold text-slate-800 dark:text-zinc-200 text-center text-lg md:text-2xl">
                   {schoolName ? `${schoolName}` : "Administradores"}
                 </div>
               </div>

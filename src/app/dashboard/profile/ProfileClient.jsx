@@ -3,7 +3,6 @@
 import Loading from "@/app/loading";
 import Button from "@/components/atom/Button";
 import Icon from "@/components/atom/Icon";
-import Input from "@/components/atom/Input";
 import { useTheme } from "@/context/ThemeProvider";
 import Image from "next/image";
 import Modal from "@/components/organism/Modal";
@@ -15,7 +14,6 @@ import {
   faAddressBook,
   faCalendar,
   faCity,
-  faColonSign,
   faDownload,
   faEdit,
   faEllipsis,
@@ -31,8 +29,6 @@ import {
 import { useState, useEffect } from "react";
 import { faSquareLetterboxd } from "@fortawesome/free-brands-svg-icons/faSquareLetterboxd";
 import { faIdCardClip } from "@fortawesome/free-solid-svg-icons/faIdCardClip";
-import { icon } from "@fortawesome/fontawesome-svg-core";
-import { faChartPie } from "@fortawesome/free-solid-svg-icons/faChartPie";
 
 export default function ProfileClient() {
   const [user, setUser] = useState({});
@@ -92,7 +88,7 @@ export default function ProfileClient() {
   ];
 
   return (
-    <div className="flex flex-col space-y-4 h-full md:px-15 px-5">
+    <div className="flex flex-col space-y-4 h-full md:px-15">
       {/* HEADER PRINCIPAL - ADAPTADO A ZINC / ORANGE */}
       <section className="relative bg-zinc-50 dark:bg-zinc-900 p-4 sm:p-5 rounded-3xl border border-slate-300/80 dark:border-zinc-800 w-full">
         {/* Foto portada con altura controlada en lugar de porcentajes */}
@@ -119,7 +115,7 @@ export default function ProfileClient() {
         {/* Avatar y nombre: flujo normal con margen negativo en lugar de absolute */}
         <div className="px-2 sm:px-4 -mt-8 relative z-10 flex gap-4 w-full">
           {/* Avatar */}
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-cyan-500 dark:bg-orange-500 ring-4 ring-zinc-50 dark:ring-zinc-900">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primery ring-4 ring-zinc-50 dark:ring-zinc-900">
             <span className="text-3xl font-bold text-white uppercase">
               {user?.name ? user.name.charAt(0) : ""}
             </span>
@@ -131,7 +127,7 @@ export default function ProfileClient() {
                 <h1 className="text-xl md:text-2xl font-black tracking-tight text-slate-800 dark:text-zinc-100 capitalize truncate ">
                   {user?.name} {user?.last_name}
                 </h1>
-                <span className="bg-orange-500/30 py-0.5 px-3 rounded-2xl text-xs sm:text-sm font-bold text-orange-500">
+                <span className="bg-secundary/30 py-0.5 px-3 rounded-2xl text-xs sm:text-sm font-bold text-secundary">
                   {user?.role}
                 </span>
               </div>
@@ -153,7 +149,7 @@ export default function ProfileClient() {
                     <Icon icon={faEllipsis} className="text-2xl" />
                   </button>
                   {options && (
-                    <div className="absolute transition-all -left-30 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 p-4 rounded-2xl w-50 flex flex-col gap-2">
+                    <div className="absolute transition-all right-0 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 p-4 rounded-2xl w-50 flex flex-col gap-2">
                       {optionsSys.map((option) => (
                         <button
                           key={option.name}
@@ -325,8 +321,9 @@ export default function ProfileClient() {
                   Información importante
                 </h2>
                 <p className="text-red-500 text-sm">
-                  Aquí tendrás la opción de desactivar tu cuenta, pasados 30
-                  dias se eliminara definitivamente del sistema.
+                  Al desactivar ti cuenta tendras un perido de 30 dias para
+                  cordinar la descarga de informacion, pasasdo este tiempo la
+                  cuenta sera emilinada.
                 </p>
               </div>
             </div>

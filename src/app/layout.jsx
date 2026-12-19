@@ -15,7 +15,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es" suppressHydrationWarning>
       <ThemeProvider>
-        <body className="flex flex-col min-h-dvh bg-zinc-100 dark:bg-zinc-900 antialiased">
+        <body className="flex flex-col min-h-dvh bg-zinc-100 dark:bg-zinc-800 antialiased">
           {children}
         </body>
       </ThemeProvider>

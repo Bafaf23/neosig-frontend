@@ -114,18 +114,18 @@ export default function FromLogin({ schoolName }) {
       <div className="mb-4 space-y-1.5">
         {hasRememberedUser ? (
           <div className="flex items-center gap-5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-tertiary dark:bg-secundary text-white dark:text-orange-100">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-tertiary dark:bg-primery text-white dark:text-zinc-100">
               <h2 className="text-2xl font-extrabold">
                 {rememberUser.name.split("")[0]}
               </h2>
             </div>
             <div className="flex gap-2 mt-2">
-              <h1 className="text-2xl font-extrabold text-zinc-800 dark:text-zinc-300 ">
+              <h1 className="text-2xl font-extrabold text-zinc-800 dark:text-zinc-200 ">
                 Hola,{" "}
-                <span className="capitalize  text-primery dark:text-zinc-100">
+                <span className="capitalize  text-primery dark:text-secundary">
                   {hasRememberedUser ? rememberUser.name : ""}
                 </span>
-                <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                <p className="text-sm font-medium text-zinc-500 dark:text-zinc-300">
                   Nos alegra tenerte de vuelta.
                 </p>
               </h1>
@@ -178,7 +178,7 @@ export default function FromLogin({ schoolName }) {
         <div className="flex justify-between mt-8 items-center">
           {hasRememberedUser ? (
             <Button
-              classNameBtn="text-sm text-zinc-400 hover:text-secundary dark:text-secundary dark:hover:text-orange-300 cursor-pointer"
+              classNameBtn="text-sm text-zinc-400 hover:text-secundary dark:text-secundary dark:hover:text-secundary cursor-pointer"
               onClick={forgetUser}
               icon={faArrowRotateBack}
             >

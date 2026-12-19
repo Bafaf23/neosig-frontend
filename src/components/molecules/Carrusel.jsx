@@ -10,7 +10,7 @@ const SLIDES = [
     title: "Gestión Académica y Administrativa",
     description:
       "Te ayudamos a gestionar la información académica detallada de todos los estudiantes activos para que tengas siempre centralizada y actualizada toda la información.",
-    src: "/bg-1.jpg",
+    src: "/fondo.jpeg",
   },
   {
     id: "slide-2",
@@ -19,7 +19,7 @@ const SLIDES = [
     title: "Entrega de Informes a los Representantes",
     description:
       "No atrases la entrega de informes a los representantes; con NEOSIG deja que cada representante detalle en tiempo real las calificaciones de sus representados.",
-    src: "/bg-6.jpg",
+    src: "/fondo.jpeg",
   },
   {
     id: "slide-3",
@@ -28,7 +28,7 @@ const SLIDES = [
     title: "Carga de Calificaciones",
     description:
       "Tu equipo docente también tiene un rol y responsabilidades administrativas. Deja que los docentes carguen calificaciones y luego audita cada una de ellas en los periodos activos.",
-    src: "/bg-3.jpg",
+    src: "/fondo.jpeg",
   },
   {
     id: "slide-4",
@@ -37,7 +37,7 @@ const SLIDES = [
     title: "Siempre a tiempo",
     description:
       "Entrega en tiempo récord los reportes pertinentes al MPPE y atiende a las solicitudes de documentos certificados con el formato del MPPE.",
-    src: "/bg-5.jpg",
+    src: "/fondo.jpeg",
   },
   {
     id: "slide-5",
@@ -46,7 +46,7 @@ const SLIDES = [
     title: "¡Hey! Tú también eres importante",
     description:
       "Puedes entrar al sistema o consultar en el botón consulta y seguir de cerca tu récord académico en tiempo real.",
-    src: "/bg-4.jpg",
+    src: "/fondo.jpeg",
   },
 ];
 
@@ -71,7 +71,7 @@ export default function Carrusel({ items = SLIDES }) {
       role="region"
       aria-roledescription="carousel"
       aria-label="Carrusel de contenido"
-      className="relative h-full w-full overflow-hidden rounded-2xl bg-zinc-900 text-white"
+      className="relative h-96 w-full min-w-0 overflow-hidden rounded-2xl bg-zinc-900 text-white sm:h-112 lg:h-128"
     >
       {/* Pista deslizable a todo el alto */}
       <div
@@ -81,7 +81,7 @@ export default function Carrusel({ items = SLIDES }) {
         {items.map((item, idx) => (
           <div
             key={item.id}
-            className="relative flex h-full w-full shrink-0 flex-col justify-end p-6 pb-16 md:px-12 md:pb-28"
+            className="relative flex h-full w-full shrink-0 flex-col justify-end p-4 pb-16 sm:p-6 sm:pb-20 lg:px-12 lg:pb-28"
           >
             {/* Imagen de fondo */}
             {item.src && (
@@ -103,13 +103,13 @@ export default function Carrusel({ items = SLIDES }) {
             />
 
             {/* Texto del slide */}
-            <div className="relative z-20 max-w-7xl space-y-3">
+            <div className="relative z-20 max-w-7xl space-y-2 sm:space-y-3">
               {Array.isArray(item.tag) && item.tag.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2">
                   {item.tag.map((t) => (
                     <span
                       key={`${item.id}-${t}`}
-                      className={`rounded-full px-3 py-1 text-xs font-bold tracking-wider uppercase ring-1 backdrop-blur-xs ${item.class || "bg-emerald-500/20 text-emerald-200 ring-emerald-400/40"}`}
+                      className={`rounded-full px-2.5 py-1 text-[0.65rem] font-bold tracking-wider uppercase ring-1 backdrop-blur-xs sm:px-3 sm:text-xs ${item.class || "bg-emerald-500/20 text-emerald-200 ring-emerald-400/40"}`}
                     >
                       {t}
                     </span>
@@ -117,11 +117,11 @@ export default function Carrusel({ items = SLIDES }) {
                 </div>
               )}
 
-              <h3 className="text-3xl font-extrabold tracking-tight text-white drop-shadow-xs md:text-3xl">
+              <h3 className="text-2xl font-extrabold tracking-tight text-white drop-shadow-xs sm:text-3xl">
                 {item.title}
               </h3>
 
-              <p className="text-base leading-relaxed text-zinc-100/90 md:text-lg">
+              <p className="text-sm leading-relaxed text-zinc-100/90 sm:text-base lg:text-lg">
                 {item.description}
               </p>
             </div>
