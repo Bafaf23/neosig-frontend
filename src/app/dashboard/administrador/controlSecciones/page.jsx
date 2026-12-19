@@ -27,7 +27,7 @@ export default function ControlSecciones() {
   const [sectionsLoading, setSectionsLoading] = useState(true);
   const [studentsLoading, setStudentsLoading] = useState(true);
 
-  // Extracción segura del periodo escolar activo
+  // Extracción segura del período escolar activo.
   const period = user?.user?.id_period || user?.id_period;
 
   // Sincronización estricta del lado del cliente

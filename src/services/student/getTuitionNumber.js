@@ -1,7 +1,7 @@
 import axios from "axios";
 
 /**
- ** Obtiene a un estudiante por matricula
+ * Obtiene a un estudiante por su número de matrícula.
  * @returns {Promise<Array>} - Un array de estudiantes
  */
 export const getTuitionNumber = async (tuitionNumber) => {

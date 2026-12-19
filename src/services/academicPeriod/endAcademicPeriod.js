@@ -19,7 +19,7 @@ export const endAcademicPeriod = async (id) => {
     return response.data;
   } catch (error) {
     return {
-      error: error.response?.data?.message ?? "Error al finalizar el periodo",
+      error: error.response?.data?.message ?? "Error al finalizar el período",
     };
   }
 };

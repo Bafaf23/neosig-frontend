@@ -1,8 +1,8 @@
 import axios from "axios";
 
 /**
- ** Obienen todos las periodos academicos recoridos de un estudiante en el colegio
- * @param {number} idStudent - id de estudiante
+ * Obtiene todos los períodos académicos cursados por un estudiante en el colegio.
+ * @param {number} idStudent - ID del estudiante.
  */
 export async function getPeriodStudent(idStudent) {
   try {

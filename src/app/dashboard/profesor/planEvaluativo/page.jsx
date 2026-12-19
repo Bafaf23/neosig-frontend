@@ -201,14 +201,14 @@ export default function PlanEvaluativo() {
             </div>
           </div>
 
-          {/* Tarjeta: Periodo */}
+          {/* Tarjeta: período */}
           <div className="flex items-center gap-3 bg-white dark:bg-zinc-800 rounded-xl p-3 border border-slate-200/80 dark:border-zinc-700 shadow-sm transition-all">
             <div className="p-2 bg-cyan-50 dark:bg-cyan-950/40 rounded-lg text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
               <Icon icon={faClock} className="text-base" />
             </div>
             <div className="flex flex-col">
               <span className="text-xs font-medium text-slate-400 dark:text-zinc-500 uppercase tracking-wider">
-                Periodo
+                Período
               </span>
               <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
                 {user?.user?.period || "N/A"}

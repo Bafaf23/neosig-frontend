@@ -54,7 +54,7 @@ export default function FormDocente() {
                 placeholder="email@example.com"
               />
               <Input
-                label="Telefono"
+                label="Teléfono"
                 type="text"
                 name="phone"
                 placeholder="04123456789"

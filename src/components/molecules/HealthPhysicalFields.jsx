@@ -4,12 +4,12 @@ import Selector from "../atom/Selector";
 import { faHeadSideCough } from "@fortawesome/free-solid-svg-icons";
 
 /**
- * Page de fromulario de inscripcion de estudiantes.
- * Furmulario de datos Medicos
+ * Página del formulario de inscripción de estudiantes.
+ * Formulario de datos médicos.
  *
  * @componet
  * @param {object} props
- * @param {object} props.datos - Objeto de datos para la inscripcion de estudiante.
+ * @param {object} props.datos - Objeto de datos para la inscripción del estudiante.
  * @param {Event} props.manejarCambio - Guarda los datos recopilados desde los formularios.
  * @returns {JSX.Element}
  */
@@ -44,7 +44,7 @@ const HealthPhysicalFields = ({ datos, manejarCambio }) => {
         />
         <Input
           name={"pantSize"}
-          label={"Talla de pantalon"}
+          label={"Talla de pantalón"}
           placeholder="34"
           onChange={manejarCambio}
           value={datos.pantSize}
@@ -62,14 +62,14 @@ const HealthPhysicalFields = ({ datos, manejarCambio }) => {
       <div className="grid md:grid-cols-2 grid-cols-2 place-items-end gap-2">
         <Input
           name={"height"}
-          label={"¿Cuanto mides?"}
+          label={"¿Cuánto mides?"}
           placeholder="1,34"
           onChange={manejarCambio}
           value={datos.height}
         />
         <Input
           name={"weight"}
-          label={"¿Cuanto pesas?"}
+          label={"¿Cuánto pesas?"}
           placeholder="87"
           onChange={manejarCambio}
           value={datos.weight}

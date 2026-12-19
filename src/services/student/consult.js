@@ -1,8 +1,8 @@
 import axios from "axios";
 
 /**
- * procesa la solicitud de consulta de notas
- * @param {string} tuitionNumber - ID del estudiante
+ * Procesa la solicitud de consulta de notas.
+ * @param {string} tuitionNumber - Número de matrícula del estudiante.
  */
 
 export async function consult({ tuitionNumber }) {

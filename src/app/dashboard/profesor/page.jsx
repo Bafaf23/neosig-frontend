@@ -134,14 +134,14 @@ export default function TeachersPage() {
           />
         </div>
 
-        {/* Periodo */}
+        {/* Período */}
         <div className="col-span-2 md:col-span-1">
           <InfoCard
-            label="Periodo Escolar"
+            label="Período escolar"
             value={user?.user?.period ?? "Activo"}
             icon={faCalendarCheck}
             colorClass="bg-blue-500/60 text-blue-500/90"
-            description="Periodo académico en curso para la carga de evaluaciones."
+            description="Período académico en curso para la carga de evaluaciones."
           />
         </div>
       </section>

@@ -1,16 +1,16 @@
 "use client";
 
 /**
- * Selector que muestra distintas opciones a elejir al usurio
+ * Selector que muestra distintas opciones para que el usuario elija.
  *
  * @componet
  * @param {Object} props
- * @param {string} props.id - Identificador unico del elemento
+ * @param {string} props.id - Identificador único del elemento.
  * @param {string} props.name
- * @param {string} props.label - Tilulo del componente
+ * @param {string} props.label - Título del componente.
  * @param {Event} props.onChange
  * @param {Array} props.options
- * @param {string} props.className - Class para personalisar el componente
+ * @param {string} props.className - Clase para personalizar el componente.
  * @param {string} props.value
  * @returns {JSX.Element}
  */

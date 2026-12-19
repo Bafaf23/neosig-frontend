@@ -1,10 +1,10 @@
 import axios from "axios";
 
 /**
- * Crea una nueva sección
- * @param {object} formData - Los datos de la sección
+ * Crea una nueva sección.
+ * @param {object} formData - Datos de la sección.
 
- * @returns {Promise<object>} La sección creada
+ * @returns {Promise<object>} La sección creada.
  */
 export const createSection = async (formData) => {
   try {

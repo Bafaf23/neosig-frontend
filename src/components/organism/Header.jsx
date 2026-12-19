@@ -63,9 +63,9 @@ export default function Header() {
           <Link
             href="https://wa.me/+5804241736193"
             target="_black"
-            className="rounded-2xl bg-primery px-2.5 md:px-4 py-2 font-semibold text-white shadow-sm transition-all hover:bg-blue-800 active:scale-95 sm:px-5 sm:py-2.5 "
+            className="rounded-2xl bg-primery px-2.5 md:px-4 py-2 font-semibold text-white shadow-sm transition-all hover:bg-blue-800 active:scale-95 sm:px-5 sm:py-2.5 hidden md:flex"
           >
-            Iniciar cotizacion
+            Iniciar cotización
           </Link>
         </div>
       </div>

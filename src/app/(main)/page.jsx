@@ -21,7 +21,7 @@ export default function Home() {
               ¿No tienes página web?
             </h2>
             <p className="text-zinc-300 text-base md:text-lg font-semibold dark:text-zinc-300">
-              Nosotros la hacemos por ti. Y es 100% tuya
+              Nosotros la hacemos por ti y será 100 % tuya.
             </p>
             <p className="text-zinc-300 text-sm md:text-base font-normal max-w-xl mb-5 dark:text-zinc-300">
               Si eres uno de{" "}
@@ -32,8 +32,9 @@ export default function Home() {
             </p>
             <Link
               href={WA_LINK}
-              target="_black"
-              className="bg-primery px-7 py-2 rounded-xl text-lg text-white font-bold cursor-pointer"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-primery px-7 py-2.5 rounded-xl text-base md:text-lg text-white font-bold transition-colors shadow-sm inline-block mb-3 md:mb-0"
             >
               Preguntar por la promoción
             </Link>
@@ -64,7 +65,7 @@ export default function Home() {
               ¿Eres cliente de otro sistema?
             </h2>
             <p className="text-slate-600 text-base md:text-lg font-semibold dark:text-zinc-300">
-              Trae tu data con nosotros fácil.
+              Trae tus datos fácilmente con nosotros.
             </p>
             <p className="text-slate-500 text-sm md:text-base font-normal max-w-xl mb-3 dark:text-zinc-300">
               Si tienes datos en otro{" "}

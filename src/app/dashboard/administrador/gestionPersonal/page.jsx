@@ -93,7 +93,7 @@ export default function GestionPersonalPage() {
     <div className="animate-in fade-in zoom-in-95 duration-500 ease-out space-y-3">
       <div className="flex flex-col sm:flex-row justify-between md:items-center gap-4 mb-4 p-1">
         <h2 className="text-3xl dark:text-zinc-200 font-extrabold">
-          Gestion de Personal
+          Gestión del personal
         </h2>
       </div>
 

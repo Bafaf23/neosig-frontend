@@ -1,7 +1,7 @@
 import axios from "axios";
 
 /**
- * Actualiza la pre-incripcion de un estudiante promovido
+ * Actualiza la preinscripción de un estudiante promovido.
  * @param {object} formData - Los datos de la inscripción
  * @returns {Promise<object>} La inscripción creada
  */

@@ -321,9 +321,9 @@ export default function ProfileClient() {
                   Información importante
                 </h2>
                 <p className="text-red-500 text-sm">
-                  Al desactivar ti cuenta tendras un perido de 30 dias para
-                  cordinar la descarga de informacion, pasasdo este tiempo la
-                  cuenta sera emilinada.
+                  Al desactivar tu cuenta, tendrás un período de 30 días para
+                  coordinar la descarga de información. Pasado este tiempo, la
+                  cuenta será eliminada.
                 </p>
               </div>
             </div>

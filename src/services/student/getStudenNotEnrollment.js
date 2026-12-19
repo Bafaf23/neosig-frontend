@@ -5,8 +5,8 @@ import axios from "axios";
  * Garantiza retornar siempre un Array para no romper el renderizado en el frontend.
  *
  * @param {object} params
- * @param {string|number} params.id_period - El ID del periodo escolar
- * @returns {Promise<Array>} Lista de estudiantes no inscritos o [] en caso de no haber datos/error
+ * @param {string|number} params.id_period - ID del período escolar.
+ * @returns {Promise<Array>} Lista de estudiantes no inscritos o [] si no hay datos o se produce un error.
  */
 export const getStudenNotEnrollment = async ({ id_period }) => {
   if (!id_period) return [];

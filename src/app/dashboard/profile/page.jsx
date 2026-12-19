@@ -1,7 +1,7 @@
 import ProfileClient from "@/app/dashboard/profile/ProfileClient";
 
 export const metadata = {
-  titel: " Mi Perfil",
+  title: "Mi perfil",
   description: "Información del usuario",
 };
 

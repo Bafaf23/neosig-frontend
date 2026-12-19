@@ -3,7 +3,7 @@ import { faCompass } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 
 export const metadata = {
-  titel: "Página no encontrada | SchoPack",
+  title: "Página no encontrada | ScholPack",
   description: "La página que buscas no existe o fue movida",
 };
 

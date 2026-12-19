@@ -1,8 +1,8 @@
 import axios from "axios";
 
 /**
- ** Obtiene una lista de los estudiates que complen con lo minimo para ser promovidos al año superior siguente.
- * @param {number} id_period - Id del periodo academico activo
+ * Obtiene la lista de estudiantes que cumplen los requisitos mínimos para ser promovidos al año siguiente.
+ * @param {number} id_period - ID del período académico activo.
  * @returns {object}
  */
 export async function getApproved(id_period) {

@@ -1,7 +1,7 @@
 import axios from "axios";
 
 /**
- * Obtiene el periodo académico activo de la institución.
+ * Obtiene el período académico activo de la institución.
  * @param {string} SIG - SIG de la institución
  * @returns {Promise<{ periodActive: object | null } | { error: string }>}
  */
@@ -19,12 +19,12 @@ export const getPeriod = async () => {
     return response.data;
   } catch (error) {
     const message = error.response?.data?.message;
-    // Sin periodo activo: estado normal, no es error de red/servidor
+    // Sin período activo: estado normal, no es un error de red o del servidor.
     if (error.response?.status === 400) {
       return { periodActive: null };
     }
     return {
-      error: message ?? "Error al obtener el periodo académico",
+      error: message ?? "Error al obtener el período académico",
     };
   }
 };

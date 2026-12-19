@@ -2,9 +2,9 @@ import Loading from "@/app/loading";
 import Success from "@/components/organism/Success";
 
 export const metadata = {
-  titel: "ScholPack - pre-inscripción exitosa",
+  title: "ScholPack - preinscripción exitosa",
   description:
-    "¡Felicidades! Tu pre-inscripción en ScholPack ha sido exitosa. Revisa los detalles de tu inscripción y sigue los próximos pasos para asegurar tu lugar en nuestra institución educativa.",
+    "¡Felicidades! Tu preinscripción en ScholPack ha sido exitosa. Revisa los detalles de tu inscripción y sigue los próximos pasos para asegurar tu lugar en nuestra institución educativa.",
 };
 
 export default function EnrollmentSuccessPage({ data }) {

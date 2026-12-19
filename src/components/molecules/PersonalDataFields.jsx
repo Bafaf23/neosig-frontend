@@ -6,12 +6,12 @@ import SelectorInput from "./SelectorInput";
 import { faIdCard } from "@fortawesome/free-solid-svg-icons";
 
 /**
- * Page de fromulario de inscripcion de estudiantes.
- * Furmulario de del estudiante (ej: nombre, sexo, fecha de nacimineto).
+ * Página del formulario de inscripción de estudiantes.
+ * Formulario de datos personales (por ejemplo: nombre, sexo y fecha de nacimiento).
  *
  * @componet
  * @param {object} props
- * @param {object} props.datos - Objeto de datos para la inscripcion de estudiante.
+ * @param {object} props.datos - Objeto de datos para la inscripción del estudiante.
  * @param {Event} props.manejarCambio - Guarda los datos recopilados desde los formularios.
  * @returns {JSX.Element}
  */
@@ -19,7 +19,7 @@ import { faIdCard } from "@fortawesome/free-solid-svg-icons";
 const PersonalDataFields = ({ datos, manejarCambio, mode }) => {
   const documentType = [
     { value: "V", label: "Venezolano" },
-    { value: "CE", label: "Cedula Estudiantil" },
+    { value: "CE", label: "Cédula estudiantil" },
   ];
 
   const genderSel = [
@@ -33,7 +33,7 @@ const PersonalDataFields = ({ datos, manejarCambio, mode }) => {
       <div>
         {/*  {mode !== "edit" && (
           <ToggleSimple
-            label={"¿Vienes de otra institución academica?"}
+            label={"¿Vienes de otra institución académica?"}
             name={"isNewEntry"}
             value={datos.isNewEntry}
             onChange={handleToggle}
@@ -78,7 +78,7 @@ const PersonalDataFields = ({ datos, manejarCambio, mode }) => {
         <Input
           name={"lastName"}
           label={"Apellido"}
-          placeholder={"Fernandez"}
+          placeholder={"Fernández"}
           onChange={manejarCambio}
           value={datos?.lastName}
         />
@@ -95,7 +95,7 @@ const PersonalDataFields = ({ datos, manejarCambio, mode }) => {
       <div className="grid grid-cols-2 md:grid-cols-3 place-items-end gap-2">
         <Input
           name={"country"}
-          label={"Pais de nacimineto"}
+          label={"País de nacimiento"}
           placeholder={"España"}
           onChange={manejarCambio}
           value={datos?.country}
@@ -103,7 +103,7 @@ const PersonalDataFields = ({ datos, manejarCambio, mode }) => {
         <Input
           name={"state"}
           label={"Estado"}
-          placeholder={"Delta macuro"}
+          placeholder={"Delta Amacuro"}
           onChange={manejarCambio}
           value={datos?.state}
         />
@@ -118,14 +118,14 @@ const PersonalDataFields = ({ datos, manejarCambio, mode }) => {
       <div className="grid grid-cols-2 md:grid-cols-2 place-items-end gap-2">
         <Input
           name={"email"}
-          label={"Correo Electronico"}
+          label={"Correo electrónico"}
           placeholder={"ejemplo@correo.com"}
           onChange={manejarCambio}
           value={datos?.email}
         />
         <Input
           name={"phone"}
-          label={"Numero de Telefono"}
+          label={"Número de teléfono"}
           placeholder={"0424XXXXXXX"}
           onChange={manejarCambio}
           value={datos?.phone}

@@ -1,7 +1,7 @@
 import FromLogin from "@/components/organism/FromLogin";
 
 export const metadata = {
-  titel: "Iniciar Sesión",
+  title: "Iniciar sesión",
   description: "Inicia sesión para acceder a la plataforma",
 };
 

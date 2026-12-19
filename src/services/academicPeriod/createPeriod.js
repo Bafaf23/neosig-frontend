@@ -1,8 +1,8 @@
 import axios from "axios";
 
 /**
- * Crea un nuevo periodo academico
- * @param {object} formData - Objeto del formulario de inicio de periodo academico
+ * Crea un nuevo período académico.
+ * @param {object} formData - Objeto del formulario de inicio del período académico.
  * @returns {Promise<Object>}
  */
 export const createPeriod = async (formData) => {
@@ -20,7 +20,7 @@ export const createPeriod = async (formData) => {
     return response.data;
   } catch (error) {
     return {
-      error: error.response?.data?.message ?? "Error al crear el periodo",
+      error: error.response?.data?.message ?? "Error al crear el período",
     };
   }
 };

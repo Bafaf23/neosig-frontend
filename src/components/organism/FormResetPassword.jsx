@@ -100,7 +100,7 @@ export default function FormResetPassword() {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <InputPass
-              label="Nueva Contraseña"
+              label="Nueva contraseña"
               name="password"
               type="password"
               placeholder="********"
@@ -110,7 +110,7 @@ export default function FormResetPassword() {
             />
 
             <InputPass
-              label="Confirma tu Nueva Contraseña"
+              label="Confirma tu nueva contraseña"
               name="passwordConfir"
               type="password"
               placeholder="********"

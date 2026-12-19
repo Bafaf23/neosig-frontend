@@ -1,13 +1,13 @@
 "use client";
 
 /**
- * Input estilado y adaptable con tipo, para el menejo de datos, tambien recibe onChange.
+ * Campo de entrada adaptable que recibe un tipo y una función onChange.
  *
  * @component
  * @param {Object} props
- * @param {string} props.label - Titulo del input (ej: nombre)
+ * @param {string} props.label - Título del campo (por ejemplo: nombre).
  * @param {string} props.type - El tipo de input (ej: text, number, data, etc)
- * @param {string} props.placeholder - Texte de ayuda para el usuario (ej: user@ejemplo.com)
+ * @param {string} props.placeholder - Texto de ayuda para el usuario (por ejemplo: user@ejemplo.com).
  * @param {string} props.name
  * @param {string} props.value
  * @param {Function} props.onChange

@@ -70,7 +70,7 @@ export default function FormAcadLoand({
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
         <Selector
-          label={"Seleciona una materia"}
+          label={"Selecciona una materia"}
           name="subjectId"
           id={"subjectId"}
           options={subjects.map((su) => ({
@@ -83,7 +83,7 @@ export default function FormAcadLoand({
           value={formData.subjectId}
         />
         <Selector
-          label={"Seleciona un profesor"}
+          label={"Selecciona un profesor"}
           id={"teacherId"}
           options={teachers.map((teacher) => ({
             value: teacher.id,
@@ -98,7 +98,7 @@ export default function FormAcadLoand({
       </div>
       <div>
         <Selector
-          label={"Seleciona una Seccion"}
+          label={"Selecciona una sección"}
           id={"sectionId"}
           options={sections.map((sect) => ({
             value: sect.id,

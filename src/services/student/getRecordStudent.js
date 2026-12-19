@@ -1,9 +1,9 @@
 import axios from "axios";
 
 /**
- ** Obtiene el récord académico histórico de un estudiante por su ID
- * @param {number} idStudent - id de estudiante
- * @param {number} idPeriod - id del perido escolar
+ * Obtiene el récord académico histórico de un estudiante por su ID.
+ * @param {number} idStudent - ID del estudiante.
+ * @param {number} idPeriod - ID del período escolar.
  */
 export async function getRecordStudent(idStudent, idPeriod) {
   try {

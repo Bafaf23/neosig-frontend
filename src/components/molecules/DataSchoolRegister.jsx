@@ -18,7 +18,7 @@ export default function DataSchoolRegister({ data, manejoCambio }) {
     <div className="animate-fade-in space-y-4">
       <div className="flex flex-col gap-4">
         <Selector
-          label={"Elija una institucion"}
+          label={"Elija una institución"}
           options={schools.map((school) => ({
             label: school.name,
             value: school.SIG,

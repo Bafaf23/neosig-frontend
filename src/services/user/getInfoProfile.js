@@ -1,7 +1,7 @@
 import axios from "axios";
 
 /**
- ** Obtiene la informacion de perfil del usuario
+ * Obtiene la información del perfil del usuario.
  * @returns {Promise<object>}
  */
 export async function getInfoProfile() {

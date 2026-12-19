@@ -72,7 +72,7 @@ export default function ServiciosPage() {
       <Banner
         title="Servicios disponibles"
         icon={faStar}
-        message="En estas seccion apareceran todos los servicios que ofresemos y opciones para modificar los mismos."
+        message="En esta sección aparecerán todos los servicios que ofrecemos y las opciones para modificarlos."
       />
       <TableInsti
         loading={loading}
@@ -81,7 +81,7 @@ export default function ServiciosPage() {
           { name: "Id", icon: faKey },
           { name: "Nombre", icon: faIdCardClip },
           { name: "Tipo", icon: faFile },
-          { name: "Descripcion", icon: faFile },
+          { name: "Descripción", icon: faFile },
           { name: "Precio", icon: faDollar },
           { name: "Acciones", icon: faEllipsis },
         ]}

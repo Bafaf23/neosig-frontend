@@ -149,8 +149,8 @@ export default function FormInscripOnline({ onSuccess, nameSchool, SIG }) {
           </div>
           <Banner
             icon={faIdCard}
-            title="¿No tienes cedula de identidad?"
-            message="Si aun no tienes cedula de identidad, puedes seleccionar 'CE' (Cédula de estudiantil) como tipo de documento y completar el campo con la cedula de tu representante."
+            title="¿No tienes cédula de identidad?"
+            message="Si aún no tienes cédula de identidad, puedes seleccionar «CE» (cédula estudiantil) como tipo de documento y completar el campo con la cédula de tu representante."
           />
           <PersonalDataFields datos={formData} manejarCambio={handleChange} />
         </>
@@ -164,11 +164,11 @@ export default function FormInscripOnline({ onSuccess, nameSchool, SIG }) {
       {passed === 2 && (
         <>
           <h4 className="font-extrabold text-amber-500 text-2xl uppercase">
-            Tus datos medicos y fisicos
+            Tus datos médicos y físicos
           </h4>
           <Banner
             icon={faHeadSideCough}
-            title="¿No padecesde alguna condición médica?"
+            title="¿No padeces alguna condición médica?"
             message="Si no padeces ninguna condición o alergia médica, deja los campos en blanco."
           />
           <HealthPhysicalFields datos={formData} manejarCambio={handleChange} />
@@ -208,7 +208,7 @@ export default function FormInscripOnline({ onSuccess, nameSchool, SIG }) {
           <Banner
             icon={faStopCircle}
             title="Reglamento, términos y condiciones"
-            message="Al presionar el botón de inscribir, acepta los términos y condiciones del sistema (ScholPack) y el reglamento interno de la institución educativa en la que desea inscribir al estudiante. Se recomienda leer el reglamento y los términos y condiciones antes de continuar."
+            message="Al presionar el botón de inscripción, aceptas los términos y condiciones del sistema (ScholPack) y el reglamento interno de la institución educativa. Te recomendamos leerlos antes de continuar."
           />
 
           <div className="grid grid-cols-2 gap-3 items-end">

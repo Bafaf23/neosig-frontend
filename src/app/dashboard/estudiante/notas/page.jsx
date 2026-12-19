@@ -143,14 +143,14 @@ export default function NotasPage() {
       <Banner
         title="Nota Informativa"
         icon={faClipboardList}
-        message=" Las notas se muestran según el periodo y el lapso
+        message="Las notas se muestran según el período y el lapso
               en tiempo real. Si quieres ver tus notas de años
               anteriores, consulta al departamento de control de estudios."
       />
 
       {/* Tarjetas Superiores Informativas */}
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
-        {/* Tarjeta: Periodo */}
+        {/* Tarjeta: período */}
         <div className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white p-3 shadow-sm transition-all dark:border-zinc-700 dark:bg-zinc-800">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-cyan-600 dark:bg-cyan-900/40 dark:text-cyan-400">
             <Icon icon={faClock} className="text-base" />

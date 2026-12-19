@@ -66,7 +66,7 @@ export default function TarjetaMateriaNotas({ subject }) {
             { name: "Porcentaje", icon: faPercent },
             { name: "Calificación", icon: faGraduationCap },
             { name: "Fecha de Carga", icon: faCalendarPlus },
-            { name: "Ultima actualizacion", icon: faClock },
+            { name: "Última actualización", icon: faClock },
           ]}
           data={evaluacionesMateria}
           renderTableRows={(eva) => {

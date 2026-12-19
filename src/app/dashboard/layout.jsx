@@ -9,9 +9,9 @@ import { Toaster } from "react-hot-toast";
 config.autoAddCss = false;
 
 export const metadata = {
-  titel: {
-    template: "SchoPack | %s",
-    default: "SchoPack",
+  title: {
+    template: "ScholPack | %s",
+    default: "ScholPack",
   },
   description: "Sistema de control de Estudios para Liceos",
 };

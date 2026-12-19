@@ -76,7 +76,7 @@ export default function CargaAcademicaPage() {
       {/* Encabezado Principal y Botón de Escritorio */}
       <div className="flex flex-col sm:flex-row justify-between md:items-center gap-4">
         <h2 className="text-3xl dark:text-zinc-200 font-extrabold">
-          Carga Academica
+          Carga académica
         </h2>
         <div className="hidden md:block">
           <Button

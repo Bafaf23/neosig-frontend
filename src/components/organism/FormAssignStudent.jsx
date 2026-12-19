@@ -27,7 +27,7 @@ export default function FormAssignStudent({
     e.preventDefault();
 
     if (!dataForm.id_student) {
-      return toast.error("Por favor, selecciona un Estudiante");
+      return toast.error("Por favor, selecciona un estudiante");
     }
 
     setLoading(true);
@@ -63,7 +63,7 @@ export default function FormAssignStudent({
   return (
     <form onSubmit={handleSubmit} className="space-y-4 p-2">
       <Selector
-        label={"Seleciona un Estudiante"}
+        label={"Selecciona un estudiante"}
         options={students?.map((s) => ({
           value: s.id,
           label: `${s.user.id_card} - ${s.user.name} ${s.user.last_name}`,

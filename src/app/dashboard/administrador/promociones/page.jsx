@@ -94,7 +94,7 @@ export default function PromocionesPage() {
       <Banner
         icon={faInfo}
         title="Nota Informativa"
-        message="En este módulo estarán listados todos los estudiantes que cumplen con el mínimo aprobatorio para ser promovidos al siguiente año superior. Ten encuenta que esta acciion es irreversible y no se podrá deshacer, por lo que se recomienda revisar cuidadosamente la lista de estudiantes antes de proceder con la promoción."
+        message="En este módulo estarán listados todos los estudiantes que cumplen con el mínimo aprobatorio para ser promovidos al siguiente año. Ten en cuenta que esta acción es irreversible y no se podrá deshacer, por lo que se recomienda revisar cuidadosamente la lista antes de proceder con la promoción."
       />
 
       <div className="space-y-4">
@@ -119,8 +119,8 @@ export default function PromocionesPage() {
           ) : students.data.length === 0 ? (
             <div className="text-slate-500 dark:text-zinc-400 text-center py-12 px-4 bg-zinc-200/30 dark:bg-zinc-900 rounded-2xl border-3 border-slate-200 dark:border-zinc-800 border-dashed">
               <p className="text-sm max-w-lg mx-auto">
-                No hay estudiantes aptos para promoción en este periodo. Una vez
-                finalizado el periodo académico este módulo estará activo.
+                No hay estudiantes aptos para promoción en este período. Una vez
+                finalizado el período académico, este módulo estará activo.
               </p>
             </div>
           ) : (

@@ -1,12 +1,12 @@
 import axios from "axios";
 
 /**
- * Obtiene la lista de estudiantes preinscritos para un periodo.
+ * Obtiene la lista de estudiantes preinscritos para un período.
  * Garantiza retornar siempre un Array para evitar fallos de renderizado en la UI.
  *
  * @param {object} params
- * @param {string|number} params.id_period - El ID del periodo escolar
- * @returns {Promise<Array>} Lista de estudiantes preinscritos o [] en caso de no haber datos/error
+ * @param {string|number} params.id_period - ID del período escolar.
+ * @returns {Promise<Array>} Lista de estudiantes preinscritos o [] si no hay datos o se produce un error.
  */
 export const getPreinscription = async ({ id_period }) => {
   if (!id_period) return [];

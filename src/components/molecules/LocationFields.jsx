@@ -2,12 +2,12 @@ import Input from "../atom/Input";
 import Selector from "../atom/Selector";
 
 /**
- * Page de fromulario de inscripcion de estudiantes.
- * Furmulario de dereciones
+ * Página del formulario de inscripción de estudiantes.
+ * Formulario de direcciones.
  *
  * @componet
  * @param {object} props
- * @param {object} props.datos - Objeto de datos para la inscripcion de estudiante.
+ * @param {object} props.datos - Objeto de datos para la inscripción del estudiante.
  * @param {Event} props.manejarCambio - Guarda los datos recopilados desde los formularios.
  * @returns {JSX.Element}
  */
@@ -60,7 +60,7 @@ const LocationFields = ({ datos, manejarCambio }) => {
         <Input
           name={"municipality"}
           label={"Municipio"}
-          placeholder={"Paz castillo"}
+          placeholder={"Paz Castillo"}
           onChange={manejarCambio}
           value={datos.municipality}
         />
@@ -69,7 +69,7 @@ const LocationFields = ({ datos, manejarCambio }) => {
       <div className="grid grid-cols-2 place-items-end gap-2">
         <Input
           name={"parish"}
-          label={"Parriquia"}
+          label={"Parroquia"}
           placeholder={"San Juan"}
           onChange={manejarCambio}
           value={datos.parish}
@@ -77,7 +77,7 @@ const LocationFields = ({ datos, manejarCambio }) => {
         <Input
           name={"addressDetail"}
           label={"Dirección Específica"}
-          placeholder={"calle florida..."}
+          placeholder={"Calle Florida..."}
           onChange={manejarCambio}
           value={datos.addressDetail}
         />
@@ -86,7 +86,7 @@ const LocationFields = ({ datos, manejarCambio }) => {
         <Selector
           id={"housingCondition"}
           name={"housingCondition"}
-          label={"Condicion de la vivienda"}
+          label={"Condición de la vivienda"}
           options={housingConditionSel}
           onChange={manejarCambio}
           value={datos.housingCondition}

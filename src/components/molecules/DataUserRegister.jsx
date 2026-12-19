@@ -54,7 +54,7 @@ export default function DataUserRegister({ data, manejoCambio, mode }) {
             <Input
               label={"Apellido"}
               type={"text"}
-              placeholder={"Sanchez"}
+              placeholder={"Sánchez"}
               value={data.lastName}
               name={"lastName"}
               onChange={manejoCambio}
@@ -63,7 +63,7 @@ export default function DataUserRegister({ data, manejoCambio, mode }) {
 
           <div className="grid md:grid-cols-2 gap-2">
             <Input
-              label={"Correo Electronico"}
+              label={"Correo electrónico"}
               type={"email"}
               placeholder={"usuario@ejemplo.com"}
               value={data.email}
@@ -71,7 +71,7 @@ export default function DataUserRegister({ data, manejoCambio, mode }) {
               onChange={manejoCambio}
             />
             <Input
-              label={"Telefono"}
+              label={"Teléfono"}
               type={"text"}
               placeholder={"0424..."}
               value={data.phone}
@@ -95,7 +95,7 @@ export default function DataUserRegister({ data, manejoCambio, mode }) {
             <Input
               label={"Apellido"}
               type={"text"}
-              placeholder={"Sanchez"}
+              placeholder={"Sánchez"}
               value={data.last_name}
               name={"last_name"}
               onChange={manejoCambio}
@@ -104,7 +104,7 @@ export default function DataUserRegister({ data, manejoCambio, mode }) {
 
           <div className="grid md:grid-cols-2 gap-2">
             <Input
-              label={"Correo Electronico"}
+              label={"Correo electrónico"}
               type={"email"}
               placeholder={"usuario@ejemplo.com"}
               value={data.email}
@@ -112,7 +112,7 @@ export default function DataUserRegister({ data, manejoCambio, mode }) {
               onChange={manejoCambio}
             />
             <Input
-              label={"Telefono"}
+              label={"Teléfono"}
               type={"text"}
               placeholder={"0424..."}
               value={data.phone}

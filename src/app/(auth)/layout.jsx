@@ -42,7 +42,7 @@ export default async function AuthLayout({ children }) {
 
         {/* 4. Formulario en z-10 para estar siempre encima del fondo */}
         <div className="relative z-10 flex w-full items-center justify-center">
-          <section className="w-full flex-col max-w-xl md:rounded-3xl border border-slate-200 bg-white p-8 shadow-xl dark:border-zinc-700 dark:bg-zinc-800 dark:shadow-2xl md:p-16 flex items-center justify-center h-full md:h-fit">
+          <section className="w-full flex-col max-w-xl md:rounded-3xl border border-slate-200 bg-white p-8 shadow-xl dark:border-zinc-700 dark:bg-zinc-800 dark:shadow-2xl md:p-16 flex items-center justify-evenly md:justify-center h-full md:h-fit">
             <Link href="/login">
               <div className="flex items-center justify-center mb-10 dark:hidden">
                 <Image
@@ -74,6 +74,23 @@ export default async function AuthLayout({ children }) {
               </div>
             </Link>
             {children}
+            <div className="mt-6 space-y-2 text-center">
+              <p className="text-zinc-500 dark:text-zinc-400 text-xs">
+                Al usar el sistema usted acepta los{" "}
+                <Link
+                  href="/legal"
+                  className="font-semibold text-zinc-700 dark:text-zinc-200 hover:text-secundary underline-offset-4 hover:underline transition-colors"
+                >
+                  Términos y condiciones
+                </Link>{" "}
+                del mismo.
+              </p>
+
+              <p className="text-zinc-400 dark:text-zinc-500 text-xs">
+                © {new Date().getFullYear()} NEOSIG. Todos los derechos
+                reservados.
+              </p>
+            </div>
           </section>
         </div>
       </div>

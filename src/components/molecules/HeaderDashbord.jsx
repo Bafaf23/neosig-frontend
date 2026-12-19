@@ -2,12 +2,12 @@ import Profile from "../atom/Profile";
 import Selector from "../atom/Selector";
 
 /**
- * Titulos de las paginas que suporta el saludo al usuario o el titulo de la pagian.
+ * Títulos de las páginas que muestran el saludo al usuario o el título de la página.
  *
  * @componet
  * @param {object} props
  * @param {object} props.user - Objeto con los datos del Usuario
- * @param {string} props.nameI - Titulo de la pagina
+ * @param {string} props.nameI - Título de la página.
  * @returns {JSX.Element}
  */
 

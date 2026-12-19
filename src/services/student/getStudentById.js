@@ -1,9 +1,9 @@
 import axios from "axios";
 
 /**
- * obtiene las imformacion de un estudante por ID
- * @param {number} id_student -id de estudienta
- * @param {string} tuitionNumber - matricula
+ * Obtiene la información de un estudiante por su ID o número de matrícula.
+ * @param {number} id_student - ID del estudiante.
+ * @param {string} tuitionNumber - Número de matrícula.
  */
 
 export async function getStudentByI(id_student, tuitionNumber) {

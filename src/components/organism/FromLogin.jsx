@@ -3,27 +3,18 @@ import Button from "@/components/atom/Button";
 import Input from "@/components/atom/Input";
 import InputPass from "@/components/atom/InputPass";
 import Links from "@/components/atom/Links";
-import ToggleSimple from "../atom/ToggleSimple";
-import Image from "next/image";
-import { useRemember } from "@/context/RememberContext";
+import {
+  notifyRememberedUserChange,
+  useRemember,
+} from "@/context/RememberContext";
 import Link from "next/link";
 import { login } from "@/services/auth/login";
-import {
-  faArrowAltCircleDown,
-  faArrowRotateBack,
-  faChartBar,
-  faKey,
-  faOtter,
-  faTachometerAltAverage,
-  faTooth,
-  faarrowRotateLeft,
-} from "@fortawesome/free-solid-svg-icons";
+import { faArrowRotateBack } from "@fortawesome/free-solid-svg-icons";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "react-hot-toast";
-import { faReact } from "@fortawesome/free-brands-svg-icons";
 
-export default function FromLogin({ schoolName }) {
+export default function FromLogin() {
   const { rememberUser, hasRememberedUser, forgetUser } = useRemember();
   const router = useRouter();
 
@@ -34,17 +25,11 @@ export default function FromLogin({ schoolName }) {
     password: "",
     rememberMe: false,
   });
-
-  useEffect(() => {
-    if (hasRememberedUser) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setFormData((prev) => ({
-        ...prev,
-        email: rememberUser.email,
-        rememberMe: true,
-      }));
-    }
-  }, [hasRememberedUser, rememberUser]);
+  const credentials = {
+    ...formData,
+    email: hasRememberedUser ? rememberUser.email : formData.email,
+    rememberMe: hasRememberedUser || formData.rememberMe,
+  };
 
   const handleChange = (e) => {
     const { name, type, checked, value } = e.target;
@@ -57,14 +42,14 @@ export default function FromLogin({ schoolName }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    if (!formData.email) {
+    if (!credentials.email) {
       toast.error("Los campos no pueden estar vacíos");
       setLoading(false);
       return;
     }
 
     try {
-      const data = await login(formData);
+      const data = await login(credentials);
 
       if (data.error) {
         toast.error(data.error);
@@ -76,12 +61,13 @@ export default function FromLogin({ schoolName }) {
         router.push("/force-password-change");
         toast.dismiss();
       } else {
-        if (formData.rememberMe) {
+        if (credentials.rememberMe) {
           const dataUser = {
             name: data?.user?.name,
-            email: formData.email,
+            email: credentials.email,
           };
           localStorage.setItem("rememberedUser", JSON.stringify(dataUser));
+          notifyRememberedUserChange();
         }
         sessionStorage.setItem("user", JSON.stringify(data));
         const role = data?.user?.role;
@@ -111,7 +97,7 @@ export default function FromLogin({ schoolName }) {
 
   return (
     <div>
-      <div className="mb-4 space-y-1.5">
+      <div className="mb-4 space-y-2">
         {hasRememberedUser ? (
           <div className="flex items-center gap-5">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-tertiary dark:bg-primery text-white dark:text-zinc-100">
@@ -178,7 +164,7 @@ export default function FromLogin({ schoolName }) {
         <div className="flex justify-between mt-8 items-center">
           {hasRememberedUser ? (
             <Button
-              classNameBtn="text-sm text-zinc-400 hover:text-secundary dark:text-secundary dark:hover:text-secundary cursor-pointer"
+              classNameBtn="text-sm text-zinc-400 hover:text-secundary dark:text-secundary dark:hover:text-secundary cursor-pointer text-xs md:text-xl"
               onClick={forgetUser}
               icon={faArrowRotateBack}
             >
@@ -223,7 +209,7 @@ export default function FromLogin({ schoolName }) {
 
           <Links
             direction="/resetpass"
-            className="text-sm font-semibold text-primery hover:text-blue-600 dark:hover:text-cyan-300 text-center md:text-left gap-2"
+            className="text-xs md:text-xl font-semibold text-primery hover:text-blue-600 dark:hover:text-cyan-300 text-center md:text-left gap-2"
             label={"¿Olvidaste tu contraseña?"}
           ></Links>
         </div>
@@ -235,22 +221,6 @@ export default function FromLogin({ schoolName }) {
           {loading ? "Verificando..." : "Iniciar Sesión"}
         </Button>
       </form>
-      <div className="mt-6 space-y-2 text-center">
-        <p className="text-zinc-500 dark:text-zinc-400 text-xs">
-          Al usar el sistema usted acepta los{" "}
-          <Link
-            href="/legal"
-            className="font-semibold text-zinc-700 dark:text-zinc-200 hover:text-secundary underline-offset-4 hover:underline transition-colors"
-          >
-            Términos y condiciones
-          </Link>{" "}
-          del mismo.
-        </p>
-
-        <p className="text-zinc-400 dark:text-zinc-500 text-xs">
-          © {new Date().getFullYear()} NEOSIG. Todos los derechos reservados.
-        </p>
-      </div>
     </div>
   );
 }

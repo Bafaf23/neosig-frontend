@@ -1,6 +1,6 @@
 
 /**
- * Funcion para cambiar la contraseña del usuario
+ * Función para cambiar la contraseña del usuario.
  * @param {Object} formData - Datos del formulario de cambio de contraseña
  * @returns {Object} - Datos de la respuesta del servidor
  */

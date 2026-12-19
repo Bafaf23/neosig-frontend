@@ -1,9 +1,9 @@
 import axios from "axios";
 
 /**
- * Crea un nuevo estudiante
- * @param {object} formData - Los datos del estudiante
- * @returns {Promise<object>} El estudiante creado
+ * Crea un nuevo estudiante.
+ * @param {object} formData - Datos del estudiante.
+ * @returns {Promise<object>} El estudiante creado.
  */
 export async function createStudent(formData) {
   try {
@@ -28,10 +28,10 @@ export async function createStudent(formData) {
 }
 
 /**
- * Envia los datos del estudiante para inscripción en línea
+ * Envía los datos del estudiante para la inscripción en línea.
  * @param {object} props
- * @param {object} formData - Los datos del estudiante
- * @returns {Promise<object>} El estudiante creado
+ * @param {object} formData - Datos del estudiante.
+ * @returns {Promise<object>} El estudiante creado.
  */
 export async function incripOnline(formData) {
   try {
