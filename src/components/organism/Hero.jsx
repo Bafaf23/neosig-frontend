@@ -1,24 +1,14 @@
 import Carrusel from "../molecules/Carrusel";
 import Link from "next/link";
-import Button from "../atom/Button";
 import Label from "../atom/Label";
 import Icon from "../atom/Icon";
-import CardState from "../atom/CardState";
 
 import {
-  faBlackboard,
-  faBook,
-  faBuildingColumns,
-  faCalendar,
   faCheck,
   faFileAlt,
-  faFileCircleCheck,
   faGraduationCap,
   faGrinStars,
-  faStairs,
-  faUpload,
   faUser,
-  faUserPlus,
 } from "@fortawesome/free-solid-svg-icons";
 
 const companys = [
@@ -116,7 +106,7 @@ export default function Hero() {
         <Carrusel />
       </div>
 
-      <div className="flex gap-5 lg:col-span-12 place-content-center mt-5">
+      <div className="md:flex hidden gap-5 lg:col-span-12 place-content-center mt-5">
         {card.map((cap, index) => (
           <div
             key={index++}

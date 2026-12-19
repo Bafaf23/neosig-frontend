@@ -1,21 +1,10 @@
-import CardState from "@/components/atom/CardState";
 import Icon from "@/components/atom/Icon";
 import About from "@/components/organism/About";
 import Hero from "@/components/organism/Hero";
 import Plans from "@/components/organism/Plans";
-import {
-  faOpenai,
-  faPhoenixFramework,
-  faWikipediaW,
-} from "@fortawesome/free-brands-svg-icons";
-import { faMagento } from "@fortawesome/free-brands-svg-icons/faMagento";
-import { faPhabricator } from "@fortawesome/free-brands-svg-icons/faPhabricator";
-import {
-  faArrowRightArrowLeft,
-  faPhoneSquare,
-  faTimeline,
-  faUser,
-} from "@fortawesome/free-solid-svg-icons";
+import { faWikipediaW } from "@fortawesome/free-brands-svg-icons";
+
+import { faArrowRightArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 
 const WA_LINK = "https://wa.link/urfdhq";
@@ -25,7 +14,7 @@ export default function Home() {
     <>
       <Hero />
       <About />
-      <section className="w-full p-15 flex justify-center">
+      <section className="w-full px-5 py-15 md:px-12 flex justify-center">
         <div className="bg-tertiary w-full rounded-2xl relative overflow-hidden shadow-md flex flex-col md:block p-6 md:p-8">
           <div className="relative z-10 space-y-2 mb-6 md:mb-0 md:pr-48 lg:pr-56">
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-zinc-200">
@@ -68,7 +57,7 @@ export default function Home() {
       </section>
       <Plans />
 
-      <section className="w-full flex justify-center p-15 ">
+      <section className="w-full flex justify-center  px-5 py-15 md:px-12">
         <div className="bg-white w-full  dark:bg-zinc-800 rounded-2xl relative overflow-hidden shadow-md  p-6 md:p-8 flex flex-col md:block">
           <div className="relative z-10 space-y-2 md:pl-48 lg:pl-56 flex flex-col items-start md:items-end text-left md:text-right">
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-primery dark:text-zinc-200">
