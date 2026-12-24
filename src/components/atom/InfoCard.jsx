@@ -21,29 +21,21 @@ export default function InfoCard({
   description = "No hay información que mostrar",
 }) {
   return (
-    <div className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition-all hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="flex flex-col justify-between gap-1 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition-all hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
       <div className="flex items-center justify-between">
-        {/* Contenedor del icono con fondo dinámico semitransparente */}
-        <div
-          className={`flex items-center justify-center rounded-xl p-2.5 transition-colors ${colorClass}`}
-        >
-          <Icon icon={icon} className="text-xl" />
-        </div>
-
-        {/* Valor principal del KPI */}
-        <span className="text-2xl font-bold text-slate-800 dark:text-zinc-100">
-          {value}
-        </span>
-      </div>
-
-      <div>
         {/* Título o etiqueta del KPI */}
-        <p className="text-sm font-semibold text-slate-700 dark:text-zinc-200">
+        <p className="text-xl font-semibold text-slate-700 dark:text-zinc-200">
           {label}
         </p>
 
+        <Icon icon={icon} className={`text-2xl ${colorClass}`} />
+      </div>
+      <span className="text-2xl font-extrabold text-slate-800 dark:text-zinc-100">
+        {value}
+      </span>
+      <div>
         {/* Descripción secundaria */}
-        <p className="text-xs text-slate-400 dark:text-zinc-400 italic">
+        <p className="text-xs text-slate-400 dark:text-zinc-400 italic capitalize">
           {description}
         </p>
       </div>
