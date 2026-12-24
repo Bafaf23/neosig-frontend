@@ -161,10 +161,10 @@ export default function FromLogin() {
             />
           </div>
         )}
-        <div className="flex justify-between mt-8 items-center">
+        <div className="flex justify-between mt-8 items-center gap-10">
           {hasRememberedUser ? (
             <Button
-              classNameBtn="text-sm text-zinc-400 hover:text-secundary dark:text-secundary dark:hover:text-secundary cursor-pointer text-xs md:text-xl"
+              classNameBtn="text-sm text-zinc-400 hover:text-secundary dark:text-secundary dark:hover:text-secundary cursor-pointer text-xs  md:text-base"
               onClick={forgetUser}
               icon={faArrowRotateBack}
             >
@@ -173,7 +173,7 @@ export default function FromLogin() {
           ) : (
             <>
               <div className="flex items-center gap-2">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 text-xs md:text-base">
                   <div className="relative flex items-center justify-center">
                     <input
                       type="checkbox"
@@ -209,7 +209,7 @@ export default function FromLogin() {
 
           <Links
             direction="/resetpass"
-            className="text-xs md:text-xl font-semibold text-primery hover:text-blue-600 dark:hover:text-cyan-300 text-center md:text-left gap-2"
+            className="text-xs md:text-base font-semibold text-primery hover:text-blue-600 dark:hover:text-cyan-300 text-center md:text-left gap-2"
             label={"¿Olvidaste tu contraseña?"}
           ></Links>
         </div>

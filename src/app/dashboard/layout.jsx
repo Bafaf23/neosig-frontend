@@ -10,8 +10,8 @@ config.autoAddCss = false;
 
 export const metadata = {
   title: {
-    template: "ScholPack | %s",
-    default: "ScholPack",
+    template: "NEOSIG | %s",
+    default: "NEOSIG",
   },
   description: "Sistema de control de Estudios para Liceos",
 };
@@ -19,10 +19,10 @@ export const metadata = {
 export default function DashboardLayout({ children }) {
   return (
     <AuthProvider>
-      <div className="flex flex-1 gap-2 dark:bg-zinc-950">
+      <div className="flex flex-1">
         <NavbarSidebar />
         <div className="flex h-dvh  w-full flex-col pb-24 md:pb-0">
-          <div className="flex h-full w-full flex-col overflow-y-auto scroll-smooth p-4">
+          <div className="flex h-full w-full flex-col overflow-y-auto scroll-smooth ">
             {children}
           </div>
           <NavMovil />

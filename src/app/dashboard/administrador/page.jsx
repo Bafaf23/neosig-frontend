@@ -1,15 +1,21 @@
 "use client";
 
 import Loading from "@/app/loading";
-import Banner from "@/components/atom/Banner";
+import Progress from "@/components/atom/Progress";
+import Information from "@/components/atom/Information";
+import TableInsti from "@/components/molecules/TableInsti";
 import InfoCard from "@/components/atom/InfoCard";
 import AccessDenied from "@/components/molecules/AccessDenied";
 import HeaderDashbord from "@/components/molecules/HeaderDashbord";
+import { getLapseActive } from "@/services/lapse/getLapseActive";
 import {
   CartesianGrid,
   Legend,
+  ResponsiveContainer,
   Tooltip,
   BarChart,
+  PieChart,
+  Pie,
   XAxis,
   YAxis,
   Bar,
@@ -17,29 +23,35 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { metricsAdmin } from "@/services/metrics/metricsSudo";
 import {
+  faA,
   faBook,
+  faCalendar,
+  faClock,
+  faCode,
   faFilePen,
+  faSpider,
+  faSpinner,
+  faToiletPaperAlt,
   faUser,
   faUserTie,
-  faCircleInfo,
+  faUsers,
 } from "@fortawesome/free-solid-svg-icons";
 import { useEffect, useState } from "react";
+import { faGratipay, faOpera } from "@fortawesome/free-brands-svg-icons";
+import { faGraduationCap } from "@fortawesome/free-solid-svg-icons/faGraduationCap";
 
 export default function AdminPage() {
   const { user, loading: authLoading } = useAuth();
 
   const [metrics, setMetrics] = useState(null);
+  const [momento, setMomento] = useState(null);
   const [dataLoading, setDataLoading] = useState(true);
 
   useEffect(() => {
-    if (!user?.user?.id_period) {
-      if (!authLoading) setDataLoading(false);
-      return;
-    }
-
     const fetchDashboardMetrics = async () => {
       try {
         await metricsAdmin().then((data) => setMetrics(data));
+        await getLapseActive().then((data) => setMomento(data.data));
       } catch (error) {
         console.error(
           "❌ [SIGACE UI]: Error recuperando métricas del panel administrativo:",
@@ -53,7 +65,30 @@ export default function AdminPage() {
     fetchDashboardMetrics();
   }, [user, authLoading]);
 
+  const totalMale = (metrics?.gender || []).reduce(
+    (acc, item) => acc + (Number(item.male) || 0),
+    0,
+  );
+
+  const totalFemale = (metrics?.gender || []).reduce(
+    (acc, item) => acc + (Number(item.female) || 0),
+    0,
+  );
+
+  const genderPieData = [
+    { name: "Masculino", value: totalMale, fill: "#0044db" },
+    { name: "Femenino", value: totalFemale, fill: "#00d8f6" },
+  ];
+
   if (authLoading || dataLoading) return <Loading />;
+
+  const sectionStatusData = [
+    { label: "4to Año", percentage: 96 },
+    { label: "5to Año", percentage: 92 },
+    { label: "3er Año", percentage: 88 },
+    { label: "1er Año", percentage: 90 },
+    { label: "2do Año", percentage: 20 },
+  ];
 
   if (
     !user ||
@@ -63,14 +98,18 @@ export default function AdminPage() {
     return <AccessDenied />;
 
   return (
-    <section className="space-y-6">
-      <HeaderDashbord user={user} nameI={`Bienvenido, ${user?.user.name}`} />
-      <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+    <section className="space-y-2">
+      <HeaderDashbord
+        nameI="Panel Adminstrativo"
+        period={user?.user.period}
+        moment={momento?.name}
+      />
+      <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 px-5 py-2">
         <InfoCard
           label="Total de estudiantes"
           value={metrics?.students || 0}
-          icon={faUser}
-          colorClass="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 backdrop-blur-md"
+          icon={faUsers}
+          colorClass="text-emerald-600 dark:text-emerald-400"
           description="Alumnos inscritos en el período"
         />
 
@@ -78,15 +117,15 @@ export default function AdminPage() {
           label="Total de secciones"
           value={metrics?.sections || 0}
           icon={faBook}
-          colorClass="bg-blue-500/10 text-blue-600 dark:text-blue-400 backdrop-blur-md"
+          colorClass="text-blue-600 dark:text-blue-400 backdrop-blur-md"
           description="Divisiones de aula activas"
         />
 
         <InfoCard
-          label="Total de docentes"
+          label="Total de docentes activos"
           value={metrics?.teachers || 0}
           icon={faUserTie}
-          colorClass="bg-purple-500/10 text-purple-600 dark:text-purple-400 backdrop-blur-md"
+          colorClass="text-purple-600 dark:text-purple-400"
           description="Personal docente registrado"
         />
 
@@ -94,57 +133,59 @@ export default function AdminPage() {
           label="Pensum académico"
           value={metrics?.subject || 0}
           icon={faFilePen}
-          colorClass="bg-amber-500/10 text-amber-600 dark:text-amber-400 backdrop-blur-md"
+          colorClass="text-amber-600 dark:text-amber-400 backdrop-blur-md"
           description="Asignaturas base cargadas"
         />
-
-        <div className="col-span-2 md:col-span-4">
-          <Banner
-            title="La seguridad es lo primero"
-            icon={faCircleInfo}
-            message="Garanticemos la seguridad: no compartas tus credenciales con nadie."
-          />
-        </div>
+        <InfoCard
+          label="Grados de formacion"
+          value={metrics?.years || 0}
+          icon={faGraduationCap}
+          colorClass="text-indigo-600 dark:text-indigo-400 backdrop-blur-md"
+          description={metrics?.planStudyn.study_plan.name}
+        />
       </section>
-      <section className="mt-6 md:flex justify-between items-center md:flex-col lg:flex-row hidden">
-        <div>
-          <h2 className="text-3xl dark:text-zinc-200 font-extrabold mb-4">
-            Total de estudiantes por género
-          </h2>
+      <section className="grid grid-cols-4 gap-5 p-5 ">
+        <div className="bg-white p-5 rounded-2xl shadow border border-zinc-200">
+          <div className="flex gap-5 items-center ">
+            <h2 className="text-xl text-tertiary font-bold">
+              Total de estudiantes por género
+            </h2>
+            <Information
+              title="¿Estudiantes por sexo o genero?"
+              message="Aqui veras la cantida de estudiantes por el sexo registrado al monmento de su inscrpcion del ultimo periodo y el perido actual."
+            />
+          </div>
 
-          <BarChart
-            width={800}
-            height={400}
-            data={metrics?.gender || []}
-            margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
-          >
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="period" />
-            <YAxis allowDecimals={false} />
-            <Tooltip />
-            <Legend />
-            <Bar
-              dataKey="male"
-              fill="#05b7ed"
-              name="Hombres"
-              radius={[4, 4, 0, 0]}
-            />
-            <Bar
-              dataKey="female"
-              fill="#9207e8"
-              name="Mujeres"
-              radius={[5, 6, 0, 0]}
-            />
-          </BarChart>
+          <ResponsiveContainer width="100%" height="85%">
+            <PieChart>
+              <Pie
+                data={genderPieData}
+                dataKey="value"
+                nameKey="name"
+                cx="50%"
+                cy="50%"
+                outerRadius={100}
+                label
+              />
+              <Tooltip />
+              <Legend />
+            </PieChart>
+          </ResponsiveContainer>
         </div>
-        <div>
-          <h2 className="text-3xl dark:text-zinc-200 font-extrabold mb-4">
-            Estudiantes aplazados, aprobados y reprobados
-          </h2>
+        <div className="bg-white p-5 rounded-2xl shadow border border-zinc-200 col-span-2">
+          <div className="flex items-center gap-5 mb-4">
+            <h2 className="text-xl text-tertiary font-bold">
+              Estudiantes aplazados, aprobados y reprobados
+            </h2>
+            <Information
+              title="Métrica académica"
+              message="Visualiza la condición académica general de los estudiantes a lo largo de los períodos registrados."
+            />
+          </div>
 
           <BarChart
-            width={800}
-            height={400}
+            width={700}
+            height={250}
             data={metrics?.enrollmentPA || []}
             margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
           >
@@ -154,8 +195,8 @@ export default function AdminPage() {
             <Tooltip />
             <Legend />
             <Bar
-              dataKey="apalzados"
-              fill="#f5d002"
+              dataKey="aplazados"
+              fill="#00d8f6"
               name="Apalzados"
               radius={[4, 4, 0, 0]}
             />
@@ -167,11 +208,36 @@ export default function AdminPage() {
             />
             <Bar
               dataKey="aprobados"
-              fill="#07db6a"
+              fill="#0044db"
               name="Aprobados"
               radius={[5, 6, 0, 0]}
             />
           </BarChart>
+        </div>
+        <div className="bg-white p-5 rounded-2xl shadow border border-zinc-200">
+          <div className="flex items-center gap-5 mb-4">
+            <h2 className="text-xl text-tertiary font-bold">
+              Estado de secciones
+            </h2>
+            <Information
+              title="¿Estado de secciones?"
+              message="Visualiza la carga de notas por secciones de 1ero a 5to."
+            />
+          </div>
+          <Progress />
+        </div>
+
+        <div className="col-span-4">
+          <TableInsti
+            titelTable={[
+              { name: "Log", icon: faCode },
+              { name: "Fecha", icon: faCalendar },
+              { name: "Usuario", icon: faUser },
+              { name: "Operacion", icon: faSpinner },
+              { name: "Momento", icon: faClock },
+              { name: "Estatus", icon: faA },
+            ]}
+          />
         </div>
       </section>
     </section>
