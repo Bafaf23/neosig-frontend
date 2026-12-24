@@ -1,7 +1,8 @@
 "use client";
 
 import Button from "../atom/Button";
-import SigaceLogo from "../atom/Logo";
+import Profile from "../atom/Profile";
+import Image from "next/image";
 import NavLink from "../molecules/NavLink";
 import { useAuth } from "@/context/AuthContext";
 import {
@@ -170,15 +171,21 @@ export default function NavbarSidebar() {
 
   return (
     <aside
-      className={`hidden p-3 transition-all duration-300 md:hidden md:flex-col lg:flex w-1/5 dark:bg-zinc-900 rounded-r-2xl`}
+      className={`hidden p-3 transition-all duration-300 md:flex-col lg:flex w-1/5 bg-tertiary`}
     >
-      <div
-        className={`mb-8 flex items-center border-b border-gray-300/30 pb-3 dark:border-zinc-800`}
-      >
-        <SigaceLogo className={"text-slate-900 dark:text-slate-400"} />
+      <div className={`w-full h-fit flex justify-center`}>
+        <Image
+          src="/logo-negativoSF.png"
+          quality={100}
+          unoptimized
+          width={200}
+          height={200}
+          alt="logo"
+          className="object-contain"
+        />
       </div>
 
-      <nav className={`flex grow flex-col space-y-2`}>
+      <nav className={`flex grow flex-col space-y-2 `}>
         {currentLinks.map((link, index) => (
           <NavLink
             key={index}
@@ -189,14 +196,13 @@ export default function NavbarSidebar() {
           />
         ))}
       </nav>
-
+      <Profile user={user?.user} />
       {/* Cerrar sesión */}
-
-      <div className="mt-auto border-t border-slate-300/30 pt-4 dark:border-zinc-800">
+      <div className="mt-2 border-t border-zinc-600/30 pt-4 dark:border-zinc-800">
         <Button
           icon={faSignOutAlt}
           onClick={() => handleLogout()}
-          classNameBtn={`flex items-center gap-3 w-full text-gray-600/70 p-2 hover:bg-red-500/50 hover:text-red-900 rounded-lg transition-all text-md dark:text-zinc-500 dark:hover:bg-red-600/20 dark:hover:text-red-500`}
+          classNameBtn={`flex items-center gap-3 w-full text-zinc-100 p-2 hover:bg-red-500/30 hover:text-red-500 rounded-lg transition-all text-md dark:text-zinc-500 dark:hover:bg-red-600/20 dark:hover:text-red-500`}
         >
           {"Cerrar sesión"}
         </Button>
